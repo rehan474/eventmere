@@ -85,7 +85,7 @@ export declare function verifySignature(input: {
   preset: SignaturePreset;
   headers: Record<string, string> | Map<string, string>;
   rawBody: string | Uint8Array | ArrayBuffer;
-  secret: string;
+  secret: string | string[];
   nowSeconds?: number;
   toleranceSeconds?: number;
 }): Promise<SignatureVerdict>;
