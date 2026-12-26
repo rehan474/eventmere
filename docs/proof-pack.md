@@ -1,8 +1,8 @@
-# M0 proof pack
+# Proof pack
 
-Local proof for the M0 scaffold. Nothing here claims production readiness.
+Local proof for the M0 scaffold and M1 ingest core. Nothing here claims production readiness.
 
-## Files (31)
+## Files (33)
 
 - `.env.example`
 - `.github/workflows/ci.yml`
@@ -31,14 +31,16 @@ Local proof for the M0 scaffold. Nothing here claims production readiness.
 - `packages/core/package.json`
 - `packages/core/src/index.d.ts`
 - `packages/core/src/index.mjs`
+- `packages/core/src/ingest.mjs`
 - `packages/core/test/core.test.mjs`
+- `packages/core/test/ingest.test.mjs`
 - `packages/db/README.md`
 - `packages/db/package.json`
 - `packages/db/src/index.mjs`
 
 ## Tests
 
-`npm test` — 8 passing, 0 failing (Node test runner, no dependencies):
+`npm test` — 20 passing, 0 failing (Node test runner, no dependencies). M0 core (8):
 
 1. delivery state machine allows the happy path and rejects resurrection
 2. delivery outcome follows the published retry policy
@@ -88,3 +90,25 @@ No floating refs: `grep -RnE 'uses:.*@(v[0-9]+|main|master|latest)' .github/` re
 
 - AI-attribution grep (agent/tool names, co-author trailers, generated-by phrasing; case-insensitive, whole tree): **no matches**.
 - Secret-pattern grep (common provider key shapes, private-key headers, non-placeholder password/secret assignments): **no matches**. `.env.example` contains placeholders only.
+
+## M1 ingest (12 tests)
+
+`packages/core/src/ingest.mjs` — platform-neutral (WebCrypto), verification
+over exact raw bytes, verdicts never contain the secret or expected signature:
+
+1. standard webhooks: valid signature verifies, dedupe absorbs the duplicate
+2. stripe and github presets verify and dedupe on their event ids
+3. same dedupe key under a different source is a different event
+4. tampered body and wrong secret are 401 mismatches, nothing stored
+5. verification is over raw bytes: re-serialised JSON does not verify
+6. stale and future timestamps are rejected with a plain explanation (300s tolerance, edge inclusive)
+7. secret rotation: any matching v1 entry passes
+8. missing and malformed headers explain themselves
+9. header injection and oversized headers are rejected before verification
+10. payload cap: at-cap accepted, over-cap is 413 before signature work (default 256KB)
+11. header names are case-insensitive
+12. verdicts never leak the secret or expected signature
+
+Store-once contract: atomic `insertOnce`, unique `(source_id, dedupe_key)`;
+PostgreSQL implementation uses `ON CONFLICT DO NOTHING` (see
+`packages/db/src/index.mjs`). Duplicates return 200, first delivery 202.
