@@ -45,3 +45,69 @@ export declare function readProbeMarkers(payload: unknown): Record<string, numbe
 export declare function validateScenario(scenario: Scenario): Scenario;
 export declare const probeDefaults: Readonly<{ pollIntervalMs: 500; timeoutMs: 10000 }>;
 export declare function resolveProbeOptions(probe?: ProbeOptions): { pollIntervalMs: number; timeoutMs: number };
+
+export type SignaturePreset = "standard-webhooks" | "stripe" | "github";
+
+export interface SignatureVerdict {
+  preset: SignaturePreset | string | null;
+  ok: boolean;
+  code: string;
+  explanation: string;
+  eventId?: string | null;
+  timestampSeconds?: number;
+  skewSeconds?: number;
+}
+
+export interface StoredEvent {
+  id: string;
+  sourceId: string;
+  preset: SignaturePreset;
+  dedupeKey: string;
+  rawBody: Uint8Array;
+  payloadBytes: number;
+  receivedAt: string;
+}
+
+export interface EventStore {
+  insertOnce(event: StoredEvent): Promise<{ inserted: boolean; event: StoredEvent }>;
+}
+
+export declare const ingestDefaults: Readonly<{
+  maxPayloadBytes: 262144;
+  timestampToleranceSeconds: 300;
+  maxHeaderBytes: 8192;
+}>;
+export declare const signaturePresets: readonly SignaturePreset[];
+export declare function normalizeHeaders(
+  headers?: Record<string, string> | Map<string, string>,
+): { ok: true; headers: Record<string, string> } | { ok: false; code: string; header: string };
+export declare function verifySignature(input: {
+  preset: SignaturePreset;
+  headers: Record<string, string> | Map<string, string>;
+  rawBody: string | Uint8Array | ArrayBuffer;
+  secret: string;
+  nowSeconds?: number;
+  toleranceSeconds?: number;
+}): Promise<SignatureVerdict>;
+export declare function createMemoryEventStore(): EventStore & {
+  list(): Promise<StoredEvent[]>;
+  readonly size: number;
+};
+export declare function ingestEvent(input: {
+  sourceId: string;
+  preset: SignaturePreset;
+  secret: string;
+  headers: Record<string, string> | Map<string, string>;
+  rawBody: string | Uint8Array | ArrayBuffer;
+  store: EventStore;
+  nowSeconds?: number;
+  toleranceSeconds?: number;
+  maxPayloadBytes?: number;
+  receivedAt?: string;
+}): Promise<{
+  status: number;
+  accepted: boolean;
+  duplicate: boolean;
+  event?: StoredEvent;
+  verdict: SignatureVerdict;
+}>;
