@@ -40,7 +40,7 @@ Local proof for the M0 scaffold and M1 ingest core. Nothing here claims producti
 
 ## Tests
 
-`npm test` — 20 passing, 0 failing (Node test runner, no dependencies). M0 core (8):
+`npm test` — 30 passing, 0 failing (Node test runner, no dependencies). M0 core (8):
 
 1. delivery state machine allows the happy path and rejects resurrection
 2. delivery outcome follows the published retry policy
@@ -91,7 +91,7 @@ No floating refs: `grep -RnE 'uses:.*@(v[0-9]+|main|master|latest)' .github/` re
 - AI-attribution grep (agent/tool names, co-author trailers, generated-by phrasing; case-insensitive, whole tree): **no matches**.
 - Secret-pattern grep (common provider key shapes, private-key headers, non-placeholder password/secret assignments): **no matches**. `.env.example` contains placeholders only.
 
-## M1 ingest (12 tests)
+## M1 ingest (22 tests)
 
 `packages/core/src/ingest.mjs` — platform-neutral (WebCrypto), verification
 over exact raw bytes, verdicts never contain the secret or expected signature:
@@ -109,6 +109,28 @@ over exact raw bytes, verdicts never contain the secret or expected signature:
 11. header names are case-insensitive
 12. verdicts never leak the secret or expected signature
 
-Store-once contract: atomic `insertOnce`, unique `(source_id, dedupe_key)`;
-PostgreSQL implementation uses `ON CONFLICT DO NOTHING` (see
-`packages/db/src/index.mjs`). Duplicates return 200, first delivery 202.
+Aquila M1 proof additions (concurrent / replay / rotation / malformed /
+oversize / no-secrets):
+
+13. concurrent duplicates: 25 parallel deliveries store exactly one event
+    (one 202, twenty-four 200 duplicates, same event id)
+14. concurrent distinct events all insert
+15. replay: stale signed event is rejected and stores nothing
+16. replay: same id with a different valid body is absorbed, original kept
+17. rotation dual-overlap: old and new secrets both verify, retired fails
+    (`secret` accepts `[current, previous]` for all three presets)
+18. rotation: stripe header with several v1 entries, any match passes
+19. malformed matrix: bad timestamps, undecodable signatures, short hex,
+    empty secrets
+20. malformed payloads: non-JSON stripe body dedupes by content hash,
+    empty body verifies
+21. oversize: default 256KB cap rejects cap+1 with 413, header at cap is
+    not too large
+22. no-secrets: no verdict, result or stored event contains any configured
+    secret (including the previous/rotation secret)
+
+Store-once contract: atomic `insertOnce`, unique `(source_id, dedupe_key)`.
+The in-memory store is proven above; the PostgreSQL store is **not yet
+implemented** — `packages/db/src/index.mjs` records the contract it must
+honour (`INSERT ... ON CONFLICT (source_id, dedupe_key) DO NOTHING`, then
+select the existing row). Duplicates return 200, first delivery 202.
