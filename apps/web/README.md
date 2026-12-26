@@ -1,7 +1,7 @@
 # @eventmere/web
 
-Static Tide Glass landing/demo for Vercel (`eventmere.vercel.app`): `index.html`, `styles.css`, `app.js` — interactive duplicate-absorbed simulator with sample data, zero outbound calls.
+Static Tide Glass landing/demo for Vercel (`eventmere.vercel.app`): `index.html`, `styles.css`, `app.js` — interactive simulator, agent-callback pack and signature lab running the shared core (`core/`, synced by `scripts/sync-web-core.mjs`), zero outbound calls.
 
-The product command centre (live stream and waterfall, simulator studio, signature lab, destinations/DLQ/settings) replaces this static demo in M3–M4; `app/` holds the early Next.js placeholder for that build.
+`app/` holds an early Next.js placeholder; the shipped v0.1.0 UI is this static Tide Glass demo.
 
 Deploy: Vercel project `eventmere`, root directory `apps/web`, framework preset Other (see `vercel.json`). No environment variables, no build dependencies.
