@@ -54,8 +54,8 @@ Eventmere is built to prove handler behaviour before that happens:
 | Area | What it does | Status |
 | --- | --- | --- |
 | Core reliability rules | Delivery state machine, retry policy, observed-count assertions, probe validation | ✅ M0, tested |
-| Ingest | Raw event capture, store-once dedupe, 256KB payload cap | ✅ M1, tested |
-| Signature verdicts | Standard Webhooks, Stripe-style and GitHub-style presets with plain-language explanations | ✅ M1, tested |
+| Ingest | Raw event capture, store-once dedupe (concurrent + replay proven), 256KB payload cap | ✅ M1 core, tested |
+| Signature verdicts | Standard Webhooks, Stripe-style and GitHub-style presets, dual-secret rotation, plain-language explanations | ✅ M1 core, tested |
 | Live stream | Event waterfall with attempt timeline (SSE) | 🚧 M1 |
 | Worker delivery | Leased queue (`FOR UPDATE SKIP LOCKED`), backoff + jitter, circuit breaker | 🚧 M2 |
 | DLQ + replay | Dead-letter queue, linked replay deliveries, bulk-confirm safeguards | 🚧 M2 |
@@ -124,12 +124,12 @@ The runner polls your probe endpoint — `GET` returning `{"markers":{"job-compl
 
 ## Quickstart (M1)
 
-Requirements: Node.js 24+. The core package has no runtime dependencies. PostgreSQL is the only required infrastructure for the full stack (from M1).
+Requirements: Node.js 24+. The core package has no runtime dependencies. PostgreSQL is the only required infrastructure for the planned full stack; the M1 core tests need no database (the PostgreSQL store is not implemented yet).
 
 ```bash
 git clone https://github.com/rehan474/eventmere.git
 cd eventmere
-npm test        # core rules + M1 ingest — 20 tests, no dependencies
+npm test        # core rules + M1 ingest — 30 tests, no dependencies
 ```
 
 Full-stack quickstart (Docker Compose, clean-clone verified) lands with M5. Until then, `docs/proof-pack.md` records exactly what M0/M1 prove: file list, test names, state transitions, CI pins and grep proof.
@@ -155,11 +155,11 @@ docs/         Development rules, proof pack
 
 Security is a milestone gate, not a polish step. Highlights — full model in [SECURITY.md](SECURITY.md):
 
-- **No public sign-up.** Env-bootstrapped admin, HttpOnly cookies, CSRF protection, login throttling, hashed recovery codes, passkey enrolment after bootstrap.
-- **SSRF-safe delivery.** HTTPS-only in production, validated public IPs only, private/loopback/link-local/metadata and IPv4-mapped IPv6 blocked, redirects disabled, timeouts, response caps, header allowlist. No localhost exception for server delivery, ever.
+- **No public sign-up (M4).** Env-bootstrapped admin, HttpOnly cookies, CSRF protection, login throttling, hashed recovery codes, passkey enrolment after bootstrap.
+- **SSRF-safe delivery (M2).** HTTPS-only in production, validated public IPs only, private/loopback/link-local/metadata and IPv4-mapped IPv6 blocked, redirects disabled, timeouts, response caps, header allowlist. No localhost exception for server delivery, ever.
 - **Runner trust boundary.** The scenario runner is local/CI only and may target localhost in *your* environment; secrets come from the environment, are never printed, and reports are redacted.
-- **Secrets shown once**, encrypted at rest (AES-256-GCM), rotation with dual-overlap.
-- **MCP payloads are untrusted**: truncated, labelled, redacted; scoped tokens, rate limits, contract tests.
+- **Secrets shown once (M4)**, encrypted at rest (AES-256-GCM); core verification already supports dual-overlap rotation (`[current, previous]`).
+- **MCP payloads are untrusted (M4)**: truncated, labelled, redacted; scoped tokens, rate limits, contract tests.
 - **Supply chain:** SHA-pinned GitHub Actions, CodeQL, Dependabot, pinned dependency versions.
 
 ## Honest comparison
