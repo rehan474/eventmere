@@ -18,7 +18,7 @@
 </p>
 
 > [!WARNING]
-> **Early development — M0 scaffold.** The core reliability rules and tests are in place; the full ingest, worker and UI are being built milestone by milestone (see [Roadmap](#roadmap)). Not ready for production use yet. No hosted demo is claimed until one is live and verified.
+> **Early development — M1 ingest.** Core reliability rules plus raw-event ingest with signature verdicts and store-once dedupe are in place and tested; the worker and UI are being built milestone by milestone (see [Roadmap](#roadmap)). Not ready for production use yet. No hosted demo is claimed until one is live and verified.
 
 ---
 
@@ -54,8 +54,8 @@ Eventmere is built to prove handler behaviour before that happens:
 | Area | What it does | Status |
 | --- | --- | --- |
 | Core reliability rules | Delivery state machine, retry policy, observed-count assertions, probe validation | ✅ M0, tested |
-| Ingest | Raw event capture, store-once dedupe, payload cap | 🚧 M1 |
-| Signature verdicts | Standard Webhooks, Stripe-style and GitHub-style presets with plain-language explanations | 🚧 M1 |
+| Ingest | Raw event capture, store-once dedupe, 256KB payload cap | ✅ M1, tested |
+| Signature verdicts | Standard Webhooks, Stripe-style and GitHub-style presets with plain-language explanations | ✅ M1, tested |
 | Live stream | Event waterfall with attempt timeline (SSE) | 🚧 M1 |
 | Worker delivery | Leased queue (`FOR UPDATE SKIP LOCKED`), backoff + jitter, circuit breaker | 🚧 M2 |
 | DLQ + replay | Dead-letter queue, linked replay deliveries, bulk-confirm safeguards | 🚧 M2 |
@@ -122,17 +122,17 @@ assertions:
 
 The runner polls your probe endpoint — `GET` returning `{"markers":{"job-completed":1}}` — every `500ms` up to `10s` by default, so eventual consistency is handled honestly. Assertions are **observed counts only**: Eventmere provides at-least-once delivery, ordering is not guaranteed, and exactly-once is never claimed.
 
-## Quickstart (M0)
+## Quickstart (M1)
 
 Requirements: Node.js 24+. The core package has no runtime dependencies. PostgreSQL is the only required infrastructure for the full stack (from M1).
 
 ```bash
 git clone https://github.com/rehan474/eventmere.git
 cd eventmere
-npm test        # core reliability rules — 8 tests, no dependencies
+npm test        # core rules + M1 ingest — 20 tests, no dependencies
 ```
 
-Full-stack quickstart (Docker Compose, clean-clone verified) lands with M5. Until then, `docs/proof-pack.md` records exactly what M0 proves: file list, test names, state transitions, CI pins and grep proof.
+Full-stack quickstart (Docker Compose, clean-clone verified) lands with M5. Until then, `docs/proof-pack.md` records exactly what M0/M1 prove: file list, test names, state transitions, CI pins and grep proof.
 
 ## Architecture
 
@@ -148,7 +148,7 @@ packages/
 examples/
   scenarios/  Versioned scenario YAML
 assets/       Logo, banner, favicon, design mockup (SVG)
-docs/         Development rules, M0 proof pack
+docs/         Development rules, proof pack
 ```
 
 ## Security
@@ -172,7 +172,7 @@ Eventmere is not a hosted webhook gateway and does not try to replace one.
 | Scenario-as-code vs your endpoint | Core feature (M3) | Not the focus | Not the focus |
 | Agent-callback failure pack | Core feature (M3) | — | — |
 | Stack | TypeScript + PostgreSQL only | Go + multiple infra options | Varies |
-| Status | Early development (M0) | Production | Production |
+| Status | Early development (M1) | Production | Production |
 
 Existing tools cover parts of this space well. Eventmere's wedge is handler-proof for asynchronous agent callbacks in a small TypeScript/PostgreSQL self-host. No first/only claims — if a comparison here is wrong, open an issue and it will be corrected.
 
@@ -181,7 +181,7 @@ Existing tools cover parts of this space well. Eventmere's wedge is handler-proo
 | Milestone | Scope | Status |
 | --- | --- | --- |
 | **M0** | Repo, monorepo, core rules, CI, security docs, proof pack | ✅ Scaffold complete |
-| **M1** | Ingest, signature verdicts, live stream | Next |
+| **M1** | Ingest, signature verdicts, dedupe | ✅ Core complete; live stream next |
 | **M2** | Worker, delivery, DLQ, replay | Planned |
 | **M3** | Simulator, scenario runner, signature lab, agent-callback pack | Planned |
 | **M4** | MCP, passkeys, tokens, OTel, security hardening | Planned |
