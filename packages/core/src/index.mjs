@@ -112,3 +112,12 @@ export function resolveProbeOptions(probe = {}) {
   validateScenario({ version: 1, name: "probe", steps: [{ type: "deliver", event: "probe" }], assertions: [], probe: resolved });
   return resolved;
 }
+
+export {
+  ingestDefaults,
+  signaturePresets,
+  normalizeHeaders,
+  verifySignature,
+  createMemoryEventStore,
+  ingestEvent,
+} from "./ingest.mjs";
