@@ -1,0 +1,13 @@
+version: 1
+name: duplicate completion is absorbed
+steps:
+  - type: deliver
+    event: job.completed
+  - type: duplicate
+    event: job.completed
+probe:
+  pollIntervalMs: 500
+  timeoutMs: 10000
+assertions:
+  - marker: job-completed
+    expected: 1
