@@ -1,6 +1,6 @@
 # Proof pack
 
-Local proof for the M0 scaffold and M1 ingest core. Nothing here claims production readiness.
+Local proof for Eventmere v0.1.0 (M0–M5). Nothing here claims production readiness.
 
 ## Files (33)
 
@@ -134,3 +134,82 @@ The in-memory store is proven above; the PostgreSQL store is **not yet
 implemented** — `packages/db/src/index.mjs` records the contract it must
 honour (`INSERT ... ON CONFLICT (source_id, dedupe_key) DO NOTHING`, then
 select the existing row). Duplicates return 200, first delivery 202.
+
+
+## M2–M5 (12 more tests, 42 total)
+
+- M2 delivery: SSRF matrix (private/loopback/metadata/mapped IPs, DNS
+  rebinding, credentials in URL), Retry-After cap, header allowlist,
+  worker success/retry/DLQ/410-disable, redirect refusal, lease expiry,
+  linked replay + cap + bulk confirmation.
+- M3 scenario: shipped YAML parses and passes, all six agent-callback
+  scenarios pass in the simulator, runner polls the probe contract
+  (also proven end-to-end against `examples/sample-handler.mjs` with
+  JUnit XML and exit code 0).
+- M5 platform: scoped hashed tokens, session cookie/CSRF, login throttle,
+  single-use recovery codes, MCP scope/redaction/simulate, traceparent +
+  OTLP payload, queue metrics, OpenAPI + replay auth/idempotency.
+- M4 UI: Tide Glass static demo at https://eventmere.vercel.app running
+  the shared core (`apps/web/core/`, synced by `scripts/sync-web-core.mjs`).
+
+Honest limit: stores are in-memory; `packages/db/schema.sql` carries the
+PostgreSQL schema and claim contract for the adapter step.
+
+## Files (56)
+
+- `.env.example`
+- `.github/workflows/ci.yml`
+- `.gitignore`
+- `CHANGELOG.md`
+- `CONTRIBUTING.md`
+- `LICENSE`
+- `README.md`
+- `SECURITY.md`
+- `apps/web/README.md`
+- `apps/web/app.js`
+- `apps/web/app/layout.tsx`
+- `apps/web/app/page.tsx`
+- `apps/web/core/delivery.mjs`
+- `apps/web/core/index.mjs`
+- `apps/web/core/ingest.mjs`
+- `apps/web/core/platform.mjs`
+- `apps/web/core/scenario.mjs`
+- `apps/web/favicon.svg`
+- `apps/web/index.html`
+- `apps/web/logo.svg`
+- `apps/web/package.json`
+- `apps/web/styles.css`
+- `apps/web/vercel.json`
+- `apps/worker/README.md`
+- `apps/worker/package.json`
+- `apps/worker/src/index.mjs`
+- `assets/banner.svg`
+- `assets/design-mockup.svg`
+- `assets/favicon.svg`
+- `assets/logo.svg`
+- `docker-compose.yml`
+- `docs/development.md`
+- `docs/proof-pack.md`
+- `examples/sample-handler.mjs`
+- `examples/scenarios/duplicate-completion.yaml`
+- `package-lock.json`
+- `package.json`
+- `packages/core/README.md`
+- `packages/core/package.json`
+- `packages/core/src/cli.mjs`
+- `packages/core/src/delivery.mjs`
+- `packages/core/src/index.d.ts`
+- `packages/core/src/index.mjs`
+- `packages/core/src/ingest.mjs`
+- `packages/core/src/platform.mjs`
+- `packages/core/src/scenario.mjs`
+- `packages/core/test/core.test.mjs`
+- `packages/core/test/delivery.test.mjs`
+- `packages/core/test/ingest.test.mjs`
+- `packages/core/test/scenario-platform.test.mjs`
+- `packages/db/README.md`
+- `packages/db/package.json`
+- `packages/db/schema.sql`
+- `packages/db/src/index.mjs`
+- `scripts/sync-web-core.mjs`
+- `vercel.json`
