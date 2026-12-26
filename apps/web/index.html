@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eventmere — Prove your handler survives the callback</title>
+<meta name="description" content="Self-hosted, TypeScript-native agent-event reliability studio. Receive, verify, dedupe, deliver, retry, replay — and break it on purpose.">
+<meta name="theme-color" content="#EDF3F1">
+<meta property="og:title" content="Eventmere — agent-event reliability studio">
+<meta property="og:description" content="AI jobs finish when they finish. Prove your handler survives the callback — before an agent acts twice.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://eventmere.vercel.app">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="aurora" aria-hidden="true"></div>
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="Eventmere home"><img src="logo.svg" alt="" width="38" height="38"><span>Eventmere</span><span class="pill">M1 live demo</span></a>
+  <nav aria-label="Primary">
+    <a href="#simulator">Simulator</a><a href="#features">Features</a><a href="#roadmap">Roadmap</a>
+    <a class="btn btn-dark" href="https://github.com/rehan474/eventmere">GitHub <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main id="main">
+<section class="hero" id="top">
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="dot"></span> Agent-event reliability studio</p>
+    <h1>AI jobs finish when they finish.<br><em>Prove your handler survives the callback</em> — before an agent acts twice.</h1>
+    <p class="lede">Callbacks arrive twice, out of order, after cancellation, or as a thin ID-only payload. Eventmere receives, verifies, dedupes, delivers, retries and replays — then breaks it on purpose, with observed-count assertions. Never an exactly-once claim.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#simulator">Run the duplicate demo <span aria-hidden="true">→</span></a>
+      <a class="btn btn-glass" href="https://github.com/rehan474/eventmere">View the repo</a>
+    </div>
+    <ul class="stats" aria-label="Project status">
+      <li><strong>30/30</strong><span>tests passing</span></li>
+      <li><strong>M1</strong><span>ingest shipped</span></li>
+      <li><strong>MIT</strong><span>self-hosted</span></li>
+      <li><strong>256KB</strong><span>payload cap</span></li>
+    </ul>
+  </div>
+  <div class="glass tide-card" aria-label="Duplicate callback absorbed illustration">
+    <div class="card-head"><span>evt_9f31a · job.completed</span><span class="badge-ok">observed count 1</span></div>
+    <svg viewBox="0 0 560 260" role="img" aria-label="Two identical callbacks reach the idempotency gate; the first passes, the duplicate is absorbed">
+      <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#14B8A6"/><stop offset="1" stop-color="#0F766E"/></linearGradient></defs>
+      <path class="wave" d="M10 70 C90 20 150 120 230 70 S370 20 440 70" fill="none" stroke="url(#g)" stroke-width="10" stroke-linecap="round"/>
+      <path class="wave dup" d="M10 150 C90 100 150 200 230 150 S370 100 400 140" fill="none" stroke="#BC3F0B" stroke-width="10" stroke-linecap="round" stroke-dasharray="4 14"/>
+      <rect x="438" y="28" width="14" height="190" rx="7" fill="#0C1F1C"/>
+      <circle cx="445" cy="70" r="17" fill="#0F766E"/><path d="M437 70l6 6 11-12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <circle cx="415" cy="150" r="17" fill="#BC3F0B"/><path d="M408 143l14 14M422 143l-14 14" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      <text x="10" y="35">first delivery → handler runs</text>
+      <text x="10" y="235">duplicate → absorbed at the gate</text>
+    </svg>
+    <div class="log-mini"><span>202 accepted</span><span>200 duplicate absorbed</span><span>handler markers: job-completed = 1</span></div>
+  </div>
+</section>
+
+<section id="simulator" class="section">
+  <div class="section-head"><p class="eyebrow">Interactive · runs in your browser</p><h2>Break it on purpose</h2>
+  <p>Sample data, zero outbound calls. Send the same signed callback twice and watch store-once dedupe absorb the duplicate — the same rule proven by the M1 test suite.</p></div>
+  <div class="glass sim">
+    <div class="sim-controls">
+      <button class="btn btn-primary" id="sendBtn" type="button">Send job.completed</button>
+      <button class="btn btn-glass" id="dupBtn" type="button">Send duplicate</button>
+      <button class="btn btn-glass" id="tamperBtn" type="button">Tamper payload</button>
+      <button class="btn btn-ghost" id="resetBtn" type="button">Reset</button>
+    </div>
+    <div class="sim-grid">
+      <div><h3>Event log</h3><ol id="log" class="log" aria-live="polite"><li class="muted">No events yet — send the first callback.</li></ol></div>
+      <div class="verdict" id="verdict">
+        <h3>Verdict</h3>
+        <p class="count"><span id="count">0</span><small>observed handler runs</small></p>
+        <p id="verdictText">Waiting for the first callback.</p>
+        <div class="bar" role="progressbar" aria-label="Observed count against expected one" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" id="bar"><i></i></div>
+        <p class="muted">Expected: 1 · Assertion: observed-count only</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="section">
+  <div class="section-head"><p class="eyebrow">Honest status</p><h2>Shipped, and what is next</h2></div>
+  <div class="bento">
+    <article class="glass card"><span class="tag done">✅ M1 tested</span><h3>Ingest + signature verdicts</h3><p>Raw-event capture over exact bytes. Standard Webhooks, Stripe-style and GitHub-style presets, dual-secret rotation, plain-language explanations, 300s tolerance.</p></article>
+    <article class="glass card"><span class="tag done">✅ M1 tested</span><h3>Store-once dedupe</h3><p>Concurrent duplicates and replays proven: 25 parallel copies store exactly one event. 256KB cap, header-injection rejection, secrets never leak in verdicts.</p></article>
+    <article class="glass card"><span class="tag">🚧 M2</span><h3>Worker delivery</h3><p>Leased Postgres queue, backoff with jitter, circuit breaker, dead-letter queue and safe linked replay. SSRF-safe delivery, https-only in production.</p></article>
+    <article class="glass card"><span class="tag">🚧 M3</span><h3>Simulator + scenario-as-code</h3><p>Versioned YAML against your own handler, probe markers polled every 500ms, JUnit XML and CI exit codes. Agent-callback pack included.</p></article>
+    <article class="glass card"><span class="tag">🚧 M4</span><h3>Command centre + MCP</h3><p>Live waterfall, signature lab, passkeys, scoped tokens, local stdio MCP tools, OpenTelemetry and code-first OpenAPI.</p></article>
+    <article class="glass card code-card"><span class="tag">Scenario</span><pre><code>name: duplicate completion is absorbed
+steps:
+  - type: deliver
+    event: job.completed
+  - type: duplicate
+    event: job.completed
+assertions:
+  - marker: job-completed
+    expected: 1</code></pre></article>
+  </div>
+</section>
+
+<section id="roadmap" class="section">
+  <div class="section-head"><p class="eyebrow">16–24 focused days</p><h2>Roadmap</h2></div>
+  <ol class="road">
+    <li class="done"><strong>M0</strong><span>Scaffold + core rules</span><em>done</em></li>
+    <li class="done"><strong>M1</strong><span>Ingest, verdicts, dedupe</span><em>done · 30/30</em></li>
+    <li><strong>M2</strong><span>Worker, retries, DLQ, replay</span><em>next</em></li>
+    <li><strong>M3</strong><span>Simulator, scenarios, signature lab</span><em>planned</em></li>
+    <li><strong>M4</strong><span>UI, auth, MCP, observability</span><em>planned</em></li>
+    <li><strong>M5</strong><span>Hardening + v0.1.0 release</span><em>planned</em></li>
+  </ol>
+  <p class="note">Early development — not ready for production use yet. This page is a static landing/demo; the self-hosted product runs web + worker + PostgreSQL.</p>
+</section>
+</main>
+<footer>
+  <div class="brand"><img src="logo.svg" alt="" width="30" height="30"><span>Eventmere</span></div>
+  <p>Receive · verify · dedupe · deliver · retry · replay · <strong>break it on purpose</strong></p>
+  <nav aria-label="Footer"><a href="https://github.com/rehan474/eventmere">GitHub</a><a href="https://github.com/rehan474/eventmere/actions/workflows/ci.yml">CI</a><a href="https://github.com/rehan474/eventmere/blob/main/SECURITY.md">Security</a><a href="https://github.com/rehan474/eventmere/blob/main/LICENSE">MIT licence</a></nav>
+  <small>© Mohammad Rehan · Tide Glass design system</small>
+</footer>
+<script src="app.js" defer></script>
+</body>
+</html>

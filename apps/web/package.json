@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start"
+    "dev": "npx --yes serve .",
+    "build": "echo static demo ready",
+    "start": "npx --yes serve ."
   }
 }

@@ -1,0 +1,1 @@
+{"$schema":"https://openapi.vercel.sh/vercel.json","buildCommand":"echo static demo ready","cleanUrls":true,"framework":null,"installCommand":"echo no install needed for static demo","outputDirectory":"apps/web"}

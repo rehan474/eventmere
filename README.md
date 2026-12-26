@@ -18,7 +18,7 @@
 </p>
 
 > [!WARNING]
-> **Early development — M1 ingest.** Core reliability rules plus raw-event ingest with signature verdicts and store-once dedupe are in place and tested; the worker and UI are being built milestone by milestone (see [Roadmap](#roadmap)). Not ready for production use yet. No hosted demo is claimed until one is live and verified.
+> **Early development — M1 ingest.** Core reliability rules plus raw-event ingest with signature verdicts and store-once dedupe are in place and tested; the worker and UI are being built milestone by milestone (see [Roadmap](#roadmap)). Not ready for production use yet. Static landing/demo: **https://eventmere.vercel.app** (browser simulator with sample data; the self-hosted product runs web + worker + PostgreSQL).
 
 ---
 
