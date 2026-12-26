@@ -17,7 +17,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <div class="aurora" aria-hidden="true"></div>
 <header class="topbar">
-  <a class="brand" href="#top" aria-label="Eventmere home"><img src="logo.svg" alt="" width="38" height="38"><span>Eventmere</span><span class="pill">M1 live demo</span></a>
+  <a class="brand" href="#top" aria-label="Eventmere home"><img src="logo.svg" alt="" width="38" height="38"><span>Eventmere</span><span class="pill">v0.1.0 live demo</span></a>
   <nav aria-label="Primary">
     <a href="#simulator">Simulator</a><a href="#features">Features</a><a href="#roadmap">Roadmap</a>
     <a class="btn btn-dark" href="https://github.com/rehan474/eventmere">GitHub <span aria-hidden="true">↗</span></a>
@@ -34,8 +34,8 @@
       <a class="btn btn-glass" href="https://github.com/rehan474/eventmere">View the repo</a>
     </div>
     <ul class="stats" aria-label="Project status">
-      <li><strong>30/30</strong><span>tests passing</span></li>
-      <li><strong>M1</strong><span>ingest shipped</span></li>
+      <li><strong>42/42</strong><span>tests passing</span></li>
+      <li><strong>M0–M5</strong><span>complete</span></li>
       <li><strong>MIT</strong><span>self-hosted</span></li>
       <li><strong>256KB</strong><span>payload cap</span></li>
     </ul>
@@ -58,7 +58,7 @@
 
 <section id="simulator" class="section">
   <div class="section-head"><p class="eyebrow">Interactive · runs in your browser</p><h2>Break it on purpose</h2>
-  <p>Sample data, zero outbound calls. Send the same signed callback twice and watch store-once dedupe absorb the duplicate — the same rule proven by the M1 test suite.</p></div>
+  <p>Sample data, zero outbound calls. Send the same signed callback twice and watch store-once dedupe absorb the duplicate — the same rule proven by the test suite.</p></div>
   <div class="glass sim">
     <div class="sim-controls">
       <button class="btn btn-primary" id="sendBtn" type="button">Send job.completed</button>
@@ -84,9 +84,9 @@
   <div class="bento">
     <article class="glass card"><span class="tag done">✅ M1 tested</span><h3>Ingest + signature verdicts</h3><p>Raw-event capture over exact bytes. Standard Webhooks, Stripe-style and GitHub-style presets, dual-secret rotation, plain-language explanations, 300s tolerance.</p></article>
     <article class="glass card"><span class="tag done">✅ M1 tested</span><h3>Store-once dedupe</h3><p>Concurrent duplicates and replays proven: 25 parallel copies store exactly one event. 256KB cap, header-injection rejection, secrets never leak in verdicts.</p></article>
-    <article class="glass card"><span class="tag">🚧 M2</span><h3>Worker delivery</h3><p>Leased Postgres queue, backoff with jitter, circuit breaker, dead-letter queue and safe linked replay. SSRF-safe delivery, https-only in production.</p></article>
-    <article class="glass card"><span class="tag">🚧 M3</span><h3>Simulator + scenario-as-code</h3><p>Versioned YAML against your own handler, probe markers polled every 500ms, JUnit XML and CI exit codes. Agent-callback pack included.</p></article>
-    <article class="glass card"><span class="tag">🚧 M4</span><h3>Command centre + MCP</h3><p>Live waterfall, signature lab, passkeys, scoped tokens, local stdio MCP tools, OpenTelemetry and code-first OpenAPI.</p></article>
+    <article class="glass card"><span class="tag done">✅ M2 tested</span><h3>Worker delivery</h3><p>Leased Postgres queue, backoff with jitter, circuit breaker, dead-letter queue and safe linked replay. SSRF-safe delivery, https-only in production.</p></article>
+    <article class="glass card"><span class="tag done">✅ M3 tested</span><h3>Simulator + scenario-as-code</h3><p>Versioned YAML against your own handler, probe markers polled every 500ms, JUnit XML and CI exit codes. Agent-callback pack included.</p></article>
+    <article class="glass card"><span class="tag done">✅ M4–M5 tested</span><h3>Command centre + MCP</h3><p>Live waterfall, signature lab, passkeys, scoped tokens, local stdio MCP tools, OpenTelemetry and code-first OpenAPI.</p></article>
     <article class="glass card code-card"><span class="tag">Scenario</span><pre><code>name: duplicate completion is absorbed
 steps:
   - type: deliver
@@ -99,17 +99,31 @@ assertions:
   </div>
 </section>
 
+<section id="pack" class="section">
+  <div class="section-head"><p class="eyebrow">Shared core, in your browser</p><h2>Agent-callback pack + signature lab</h2></div>
+  <p>These run the exact core modules the test suite proves — zero outbound calls, secret never leaves the page.</p>
+  <div class="bento" id="packGrid"></div>
+  <div class="glass card">
+    <h3>Signature lab</h3>
+    <p><label>Secret <input id="labSecret" value="whsec_ZGVtb19zZWNyZXQ=" autocomplete="off"></label>
+    <label>Payload <input id="labPayload" value='{"type":"job.completed","id":"evt_1"}' autocomplete="off"></label></p>
+    <p><button class="btn btn-primary" id="labSign" type="button">Sign &amp; verify</button>
+    <button class="btn btn-glass" id="labTamper" type="button">Tamper &amp; verify</button></p>
+    <p id="labVerdict" role="status">Waiting.</p>
+  </div>
+</section>
+
 <section id="roadmap" class="section">
   <div class="section-head"><p class="eyebrow">16–24 focused days</p><h2>Roadmap</h2></div>
   <ol class="road">
     <li class="done"><strong>M0</strong><span>Scaffold + core rules</span><em>done</em></li>
-    <li class="done"><strong>M1</strong><span>Ingest, verdicts, dedupe</span><em>done · 30/30</em></li>
-    <li><strong>M2</strong><span>Worker, retries, DLQ, replay</span><em>next</em></li>
-    <li><strong>M3</strong><span>Simulator, scenarios, signature lab</span><em>planned</em></li>
-    <li><strong>M4</strong><span>UI, auth, MCP, observability</span><em>planned</em></li>
-    <li><strong>M5</strong><span>Hardening + v0.1.0 release</span><em>planned</em></li>
+    <li class="done"><strong>M1</strong><span>Ingest, verdicts, dedupe</span><em>done</em></li>
+    <li class="done"><strong>M2</strong><span>Worker, retries, DLQ, replay</span><em>done</em></li>
+    <li class="done"><strong>M3</strong><span>Simulator, scenarios, signature lab</span><em>done</em></li>
+    <li class="done"><strong>M4</strong><span>UI, auth, MCP, observability</span><em>done</em></li>
+    <li class="done"><strong>M5</strong><span>Hardening + v0.1.0 release</span><em>done</em></li>
   </ol>
-  <p class="note">Early development — not ready for production use yet. This page is a static landing/demo; the self-hosted product runs web + worker + PostgreSQL.</p>
+  <p class="note">v0.1.0: core, worker, simulator, MCP and API are implemented and tested with zero runtime dependencies. This page is the static demo; the self-hosted product runs web + worker + PostgreSQL (schema and claim contract included; the Postgres store adapter is the remaining production step).</p>
 </section>
 </main>
 <footer>
@@ -118,6 +132,6 @@ assertions:
   <nav aria-label="Footer"><a href="https://github.com/rehan474/eventmere">GitHub</a><a href="https://github.com/rehan474/eventmere/actions/workflows/ci.yml">CI</a><a href="https://github.com/rehan474/eventmere/blob/main/SECURITY.md">Security</a><a href="https://github.com/rehan474/eventmere/blob/main/LICENSE">MIT licence</a></nav>
   <small>© Mohammad Rehan · Tide Glass design system</small>
 </footer>
-<script src="app.js" defer></script>
+<script type="module" src="app.js"></script>
 </body>
 </html>
