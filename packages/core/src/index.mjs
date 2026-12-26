@@ -121,3 +121,12 @@ export {
   createMemoryEventStore,
   ingestEvent,
 } from "./ingest.mjs";
+
+export { deliveryDefaults, isPrivateIp, validateDestinationUrl, parseRetryAfterMs,
+  filterDeliveryHeaders, signDelivery, createMemoryDeliveryStore, attemptDelivery, runWorkerOnce } from "./delivery.mjs";
+export { parseScenarioYaml, agentCallbackPack, createSampleHandler, runSimulation,
+  runScenarioAgainstTarget, toJUnitXml } from "./scenario.mjs";
+export { sha256Hex, randomToken, createScopedToken, verifyScopedToken, sessionCookie,
+  csrfToken, verifyCsrf, createLoginThrottle, createRecoveryCodes, consumeRecoveryCode,
+  mcpTools, redactPayload, createMcpHandler, parseTraceparent, newTraceparent,
+  toOtlpPayload, queueMetrics, openApiSpec, createApiHandler } from "./platform.mjs";
