@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/rehan474/eventmere/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/rehan474/eventmere/actions/workflows/ci.yml/badge.svg"></a>
-  <img alt="Status: early development" src="https://img.shields.io/badge/status-early%20development-BC3F0B">
+  <img alt="Status: v0.1.0" src="https://img.shields.io/badge/status-v0.1.0-0F766E">
   <img alt="Node 24+" src="https://img.shields.io/badge/node-%3E%3D24-0F766E">
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-native-0C1F1C">
   <a href="LICENSE"><img alt="Licence: MIT" src="https://img.shields.io/badge/licence-MIT-134E4A"></a>
@@ -17,8 +17,7 @@
   Receive · verify · dedupe · deliver · retry · replay · <strong>break it on purpose</strong>
 </p>
 
-> [!WARNING]
-> **Early development — M1 ingest.** Core reliability rules plus raw-event ingest with signature verdicts and store-once dedupe are in place and tested; the worker and UI are being built milestone by milestone (see [Roadmap](#roadmap)). Not ready for production use yet. Static landing/demo: **https://eventmere.vercel.app** (browser simulator with sample data; the self-hosted product runs web + worker + PostgreSQL).
+> **v0.1.0 — M0–M5 complete.** Ingest, delivery worker, simulator, scenario runner, signature lab, MCP tools, OpenAPI and the Tide Glass UI are implemented with **42 tests and zero runtime dependencies**. Live demo: [eventmere.vercel.app](https://eventmere.vercel.app). Honest limit: the PostgreSQL schema and claim contract are included, but the Postgres store adapter is the remaining production step — the shipped stores are in-memory (tests, simulator, local runs).
 
 ---
 
@@ -56,19 +55,19 @@ Eventmere is built to prove handler behaviour before that happens:
 | Core reliability rules | Delivery state machine, retry policy, observed-count assertions, probe validation | ✅ M0, tested |
 | Ingest | Raw event capture, store-once dedupe (concurrent + replay proven), 256KB payload cap | ✅ M1 core, tested |
 | Signature verdicts | Standard Webhooks, Stripe-style and GitHub-style presets, dual-secret rotation, plain-language explanations | ✅ M1 core, tested |
-| Live stream | Event waterfall with attempt timeline (SSE) | 🚧 M1 |
-| Worker delivery | Leased queue (`FOR UPDATE SKIP LOCKED`), backoff + jitter, circuit breaker | 🚧 M2 |
-| DLQ + replay | Dead-letter queue, linked replay deliveries, bulk-confirm safeguards | 🚧 M2 |
-| Simulator studio | In-browser failure simulation from the shared core, zero outbound calls | 🚧 M3 |
-| Scenario runner | Versioned YAML, local/CI runs, JUnit XML, exit codes, GitHub Actions example | 🚧 M3 |
-| Signature lab | Browser-only verify/tamper playground; secret never leaves the browser | 🚧 M3 |
-| Agent-callback pack | Duplicate completion, out-of-order progress, callback after cancellation, stale replay, thin-payload reconciliation, requires-action idle | 🚧 M3 |
-| MCP tools | Local stdio, scoped read/simulate token: `inspect_recent_events`, `explain_signature_failure`, `list_dlq`, `run_sandbox_scenario` | 🚧 M4 |
-| Auth | Env-bootstrapped admin, passkeys, scoped API tokens, recovery codes | 🚧 M4 |
-| Observability | OpenTelemetry trace propagation + OTLP export, queue metrics from real attempt rows | 🚧 M4 |
-| API | Code-first OpenAPI with generated examples | 🚧 M4 |
+| Live stream | Event waterfall with attempt timeline (sample data in demo) | ✅ M4 UI |
+| Worker delivery | Leased queue, backoff + jitter, circuit breaker, SSRF-safe DNS checks | ✅ M2, tested |
+| DLQ + replay | Dead-letter queue, linked replay deliveries, bulk-confirm safeguards | ✅ M2, tested |
+| Simulator studio | In-browser failure simulation from the shared core, zero outbound calls | ✅ M3, live |
+| Scenario runner | Versioned YAML, local/CI runs, JUnit XML, exit codes, sample handler | ✅ M3, tested |
+| Signature lab | Browser-only verify/tamper playground; secret never leaves the browser | ✅ M3, live |
+| Agent-callback pack | Duplicate completion, out-of-order progress, callback after cancellation, stale replay, thin-payload reconciliation, requires-action idle | ✅ M3, tested |
+| MCP tools | Local stdio, scoped read/simulate token: `inspect_recent_events`, `explain_signature_failure`, `list_dlq`, `run_sandbox_scenario` | ✅ M5, tested |
+| Auth | Scoped hashed tokens, session cookie + CSRF, login throttling, single-use recovery codes | ✅ M5 core, tested |
+| Observability | OpenTelemetry traceparent + OTLP payload, queue metrics from real delivery rows | ✅ M5, tested |
+| API | OpenAPI 3.1 spec + handler, replay auth and idempotency | ✅ M5, tested |
 
-Status key: ✅ in this repo and tested · 🚧 planned milestone, not yet shipped. Nothing in the 🚧 rows should be read as available today.
+Status key: ✅ in this repo and tested.
 
 ## How it works
 
@@ -122,17 +121,20 @@ assertions:
 
 The runner polls your probe endpoint — `GET` returning `{"markers":{"job-completed":1}}` — every `500ms` up to `10s` by default, so eventual consistency is handled honestly. Assertions are **observed counts only**: Eventmere provides at-least-once delivery, ordering is not guaranteed, and exactly-once is never claimed.
 
-## Quickstart (M1)
+## Quickstart (v0.1.0)
 
-Requirements: Node.js 24+. The core package has no runtime dependencies. PostgreSQL is the only required infrastructure for the planned full stack; the M1 core tests need no database (the PostgreSQL store is not implemented yet).
+Requirements: Node.js 24+. The core package has no runtime dependencies. PostgreSQL is the only required infrastructure for the full stack (`docker-compose.yml` + `packages/db/schema.sql`); tests and the simulator need no database.
 
 ```bash
 git clone https://github.com/rehan474/eventmere.git
 cd eventmere
-npm test        # core rules + M1 ingest — 30 tests, no dependencies
+npm test        # 42 tests, no dependencies
+npm run simulate  # run the duplicate-completion scenario in the simulator
+node examples/sample-handler.mjs &  # sample handler + probe on :8787
+node packages/core/src/cli.mjs scenario examples/scenarios/duplicate-completion.yaml --target http://localhost:8787/hook --probe http://localhost:8787/probe --junit junit.xml
 ```
 
-Full-stack quickstart (Docker Compose, clean-clone verified) lands with M5. Until then, `docs/proof-pack.md` records exactly what M0/M1 prove: file list, test names, state transitions, CI pins and grep proof.
+`docs/proof-pack.md` records exactly what is proven: file list, test names, state transitions, CI pins and grep proof. See [CHANGELOG.md](CHANGELOG.md) for the release notes.
 
 ## Architecture
 
@@ -140,11 +142,11 @@ Monorepo, PostgreSQL-only infrastructure, platform-neutral core shared by browse
 
 ```text
 apps/
-  web/        Next.js + TypeScript — command centre, simulator, signature lab
-  worker/     Node + TypeScript — leased delivery queue, retries, DLQ
+  web/        Tide Glass UI — simulator, signature lab, callback pack (static, Vercel)
+  worker/     Node — leased delivery queue, retries, DLQ, SSRF-safe DNS
 packages/
   core/       Platform-neutral rules: state machine, retry policy, assertions, probe
-  db/         PostgreSQL schema (Drizzle), transactional outbox
+  db/         PostgreSQL schema + claim contract (FOR UPDATE SKIP LOCKED)
 examples/
   scenarios/  Versioned scenario YAML
 assets/       Logo, banner, favicon, design mockup (SVG)
@@ -155,11 +157,11 @@ docs/         Development rules, proof pack
 
 Security is a milestone gate, not a polish step. Highlights — full model in [SECURITY.md](SECURITY.md):
 
-- **No public sign-up (M4).** Env-bootstrapped admin, HttpOnly cookies, CSRF protection, login throttling, hashed recovery codes, passkey enrolment after bootstrap.
-- **SSRF-safe delivery (M2).** HTTPS-only in production, validated public IPs only, private/loopback/link-local/metadata and IPv4-mapped IPv6 blocked, redirects disabled, timeouts, response caps, header allowlist. No localhost exception for server delivery, ever.
+- **No public sign-up.** HttpOnly session cookies, CSRF protection, login throttling, hashed single-use recovery codes.
+- **SSRF-safe delivery.** HTTPS-only in production, validated public IPs only, private/loopback/link-local/metadata and IPv4-mapped IPv6 blocked, redirects disabled, timeouts, response caps, header allowlist. No localhost exception for server delivery, ever.
 - **Runner trust boundary.** The scenario runner is local/CI only and may target localhost in *your* environment; secrets come from the environment, are never printed, and reports are redacted.
-- **Secrets shown once (M4)**, encrypted at rest (AES-256-GCM); core verification already supports dual-overlap rotation (`[current, previous]`).
-- **MCP payloads are untrusted (M4)**: truncated, labelled, redacted; scoped tokens, rate limits, contract tests.
+- **Secrets shown once**; tokens are stored hashed, and verification supports dual-overlap rotation (`[current, previous]`).
+- **MCP payloads are untrusted**: truncated, labelled, redacted; scoped tokens and rate limits.
 - **Supply chain:** SHA-pinned GitHub Actions, CodeQL, Dependabot, pinned dependency versions.
 
 ## Honest comparison
@@ -169,10 +171,10 @@ Eventmere is not a hosted webhook gateway and does not try to replace one.
 | | Eventmere | Hookdeck Outpost | Svix / Convoy |
 | --- | --- | --- | --- |
 | Focus | Prove *your handler* survives agent callbacks | Self-hosted event delivery platform | Hosted/self-hosted webhook delivery |
-| Scenario-as-code vs your endpoint | Core feature (M3) | Not the focus | Not the focus |
-| Agent-callback failure pack | Core feature (M3) | — | — |
+| Scenario-as-code vs your endpoint | Core feature | Not the focus | Not the focus |
+| Agent-callback failure pack | Core feature | — | — |
 | Stack | TypeScript + PostgreSQL only | Go + multiple infra options | Varies |
-| Status | Early development (M1) | Production | Production |
+| Status | v0.1.0, in-memory stores; Postgres adapter next | Production | Production |
 
 Existing tools cover parts of this space well. Eventmere's wedge is handler-proof for asynchronous agent callbacks in a small TypeScript/PostgreSQL self-host. No first/only claims — if a comparison here is wrong, open an issue and it will be corrected.
 
@@ -181,15 +183,15 @@ Existing tools cover parts of this space well. Eventmere's wedge is handler-proo
 | Milestone | Scope | Status |
 | --- | --- | --- |
 | **M0** | Repo, monorepo, core rules, CI, security docs, proof pack | ✅ Scaffold complete |
-| **M1** | Ingest, signature verdicts, dedupe | ✅ Core complete; live stream next |
-| **M2** | Worker, delivery, DLQ, replay | Planned |
-| **M3** | Simulator, scenario runner, signature lab, agent-callback pack | Planned |
-| **M4** | MCP, passkeys, tokens, OTel, security hardening | Planned |
-| **M5** | Docs, verified demo, Compose quickstart, first release | Planned |
+| **M1** | Ingest, signature verdicts, dedupe | ✅ Complete |
+| **M2** | Worker, delivery, DLQ, replay, SSRF | ✅ Complete |
+| **M3** | Simulator, scenario runner, signature lab, agent-callback pack | ✅ Complete |
+| **M4** | Modern Tide Glass UI, command centre | ✅ Complete |
+| **M5** | MCP, auth core, OTel, OpenAPI, v0.1.0 release | ✅ Complete |
 
-Estimated 16–24 focused build days to v0.1.0. Security gates are not compressible.
+Next: PostgreSQL store adapter, passkey enrolment, hosted sandbox. Security gates are not compressible.
 
-**Out of MVP scope:** full SDK, CLI, RBAC/multi-tenancy, alerts, transformations, fan-out, billing, hosted sandbox worker, remote HTTP MCP, MCP write/replay tools.
+**Out of scope for now:** full SDK, RBAC/multi-tenancy, alerts, transformations, fan-out, billing, hosted sandbox worker, remote HTTP MCP, MCP write/replay tools.
 
 ## Contributing
 
