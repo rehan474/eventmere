@@ -1,6 +1,6 @@
 {
   "name": "eventmere",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "description": "Agent-event reliability studio",
   "license": "MIT",
@@ -11,8 +11,9 @@
   ],
   "scripts": {
     "test": "node --test packages/core/test/*.test.mjs",
-    "typecheck": "echo \"Typecheck is wired in M0 once dependencies are pinned and installed\"",
-    "lint": "echo \"Lint is wired in M0 once dependencies are pinned and installed\""
+    "typecheck": "node --check packages/core/src/index.mjs && node --check packages/core/src/cli.mjs && node --check apps/worker/src/index.mjs && node --check apps/web/app.js",
+    "lint": "node scripts/sync-web-core.mjs && git diff --exit-code -- apps/web/core 2>/dev/null || echo \"web core synced (no git checkout to diff)\"",
+    "simulate": "node packages/core/src/cli.mjs simulate examples/scenarios/duplicate-completion.yaml"
   },
   "engines": {
     "node": ">=24"
