@@ -138,6 +138,7 @@ async function verifyStandardWebhooks({ headers, rawBytes, secret, nowSeconds, t
   // Header carries space-separated "v1,<base64>" entries; any match passes
   // so secret rotation with overlapping signatures keeps working.
   let sawV1 = false;
+  let sawDecodableV1 = false;
   for (const entry of signature.split(" ")) {
     const [version, value] = entry.split(",", 2);
     if (version !== "v1" || !value) continue;
@@ -148,14 +149,16 @@ async function verifyStandardWebhooks({ headers, rawBytes, secret, nowSeconds, t
     } catch {
       continue;
     }
+    if (candidate.length !== expected.length) continue;
+    sawDecodableV1 = true;
     if (timingSafeEqual(candidate, expected)) {
       return verdict("standard-webhooks", true, "verified",
         "Signature matches the raw payload, id and timestamp.", { eventId: id });
     }
   }
-  if (!sawV1) {
+  if (!sawV1 || !sawDecodableV1) {
     return verdict("standard-webhooks", false, "malformed_signature",
-      "The webhook-signature header has no v1 entry to check.");
+      "The webhook-signature header has no decodable v1 entry to check.");
   }
   return verdict("standard-webhooks", false, "signature_mismatch",
     "No v1 signature matches. Check the secret, and make sure the raw body was not re-serialised before verification.");
@@ -171,7 +174,7 @@ async function verifyStripe({ headers, rawBytes, secret, nowSeconds, toleranceSe
   const candidates = [];
   for (const part of header.split(",")) {
     const [key, value] = part.split("=", 2);
-    if (key === "t") timestamp = Number(value);
+    if (key === "t") timestamp = /^-?\d+(\.\d+)?$/.test(value ?? "") ? Number(value) : Number.NaN;
     if (key === "v1" && value) candidates.push(value);
   }
   if (timestamp === null || candidates.length === 0) {
@@ -205,7 +208,7 @@ async function verifyGithub({ headers, rawBytes, secret }) {
       "The x-hub-signature-256 header must start with sha256=.");
   }
   const candidate = hexToBytes(header.slice(7));
-  if (!candidate) {
+  if (!candidate || candidate.length !== 32) {
     return verdict("github", false, "malformed_signature",
       "The x-hub-signature-256 value is not valid hex.");
   }
@@ -241,7 +244,11 @@ export async function verifySignature({
     return verdict(preset ?? null, false, "unknown_preset",
       `Unknown signature preset. Supported: ${signaturePresets.join(", ")}.`);
   }
-  if (!secret || typeof secret !== "string") {
+  // `secret` may be one secret or [current, previous] during rotation:
+  // either matching secret verifies (dual-overlap), a retired secret fails.
+  const secrets = (Array.isArray(secret) ? secret : [secret])
+    .filter((value) => typeof value === "string" && value.length > 0);
+  if (secrets.length === 0) {
     return verdict(preset, false, "missing_secret",
       "No signing secret is configured for this source.");
   }
@@ -252,13 +259,25 @@ export async function verifySignature({
         ? `Header ${normalized.header} contains a line break and was rejected.`
         : `Header ${normalized.header} exceeds the ${ingestDefaults.maxHeaderBytes}-byte limit.`);
   }
-  return verifiers[preset]({
-    headers: normalized.headers,
-    rawBytes: toBytes(rawBody),
-    secret,
-    nowSeconds,
-    toleranceSeconds,
-  });
+  const rawBytes = toBytes(rawBody);
+  let fallback = null;
+  for (const candidateSecret of secrets) {
+    const result = await verifiers[preset]({
+      headers: normalized.headers,
+      rawBytes,
+      secret: candidateSecret,
+      nowSeconds,
+      toleranceSeconds,
+    });
+    if (result.ok) return result;
+    // Header/timestamp problems are secret-independent: report at once.
+    if (result.code !== "signature_mismatch" && result.code !== "malformed_secret") {
+      return result;
+    }
+    // Prefer a plain mismatch over a malformed-secret complaint.
+    if (!fallback || fallback.code === "malformed_secret") fallback = result;
+  }
+  return fallback;
 }
 
 /**
@@ -270,6 +289,8 @@ export function createMemoryEventStore() {
   const events = new Map();
   return {
     async insertOnce(event) {
+      // No await between check and set: atomic under concurrent callers
+      // in one JS realm (proven by the concurrent-ingest test).
       const key = `${event.sourceId}\n${event.dedupeKey}`;
       const existing = events.get(key);
       if (existing) return { inserted: false, event: existing };
