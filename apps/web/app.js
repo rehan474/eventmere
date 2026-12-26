@@ -1,3 +1,4 @@
+import { agentCallbackPack, runSimulation, verifySignature } from "./core/index.mjs";
 const logEl = document.getElementById('log');
 const countEl = document.getElementById('count');
 const verdictText = document.getElementById('verdictText');
@@ -40,3 +41,33 @@ document.getElementById('resetBtn').addEventListener('click', () => {
   logEl.innerHTML = '<li class="muted">No events yet — send the first callback.</li>';
   render('Waiting for the first callback.');
 });
+
+// Callback pack cards + signature lab, powered by the shared core.
+const grid = document.getElementById('packGrid');
+for (const scenario of agentCallbackPack) {
+  const r = runSimulation(scenario);
+  const card = document.createElement('article');
+  card.className = 'glass card';
+  const title = document.createElement('h3'); title.textContent = scenario.name;
+  const body = document.createElement('p');
+  body.textContent = (r.passed ? '✅ Pass' : '❌ Fail') + ' · ' +
+    r.assertions.map(a => `${a.marker}: observed ${a.observed} / expected ${a.expected}`).join('; ');
+  card.append(title, body); grid.append(card);
+}
+async function lab(tamper) {
+  const secret = document.getElementById('labSecret').value;
+  const payload = document.getElementById('labPayload').value;
+  const id = 'evt_lab'; const ts = Math.floor(Date.now() / 1000);
+  const enc = new TextEncoder();
+  const keyBytes = Uint8Array.from(atob(secret.replace(/^whsec_/, '')), c => c.charCodeAt(0));
+  const key = await crypto.subtle.importKey('raw', keyBytes, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const sig = new Uint8Array(await crypto.subtle.sign('HMAC', key, enc.encode(`${id}.${ts}.${payload}`)));
+  const header = 'v1,' + btoa(String.fromCharCode(...sig));
+  const verdict = await verifySignature({ preset: 'standard-webhooks', secret,
+    headers: { 'webhook-id': id, 'webhook-timestamp': String(ts), 'webhook-signature': header },
+    rawBody: tamper ? payload.replace('completed', 'failed') : payload });
+  document.getElementById('labVerdict').textContent =
+    (verdict.ok ? '✅ ' : '❌ ') + verdict.code + ' — ' + verdict.explanation;
+}
+document.getElementById('labSign').addEventListener('click', () => lab(false));
+document.getElementById('labTamper').addEventListener('click', () => lab(true));
