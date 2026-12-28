@@ -46,9 +46,33 @@ export function createPostgresEventStore(client) {
         [Math.min(Math.max(1, limit), 50)]);
       return r.rows.map(mapEventRow).reverse();
     },
+    // Retention delete actually deletes, in foreign-key order: attempts and
+    // deliveries reference events (and deliveries reference themselves via
+    // replay_of), so children go first, then the events. One transaction on
+    // a dedicated connection when the client is a pool.
     async deleteOlderThan(cutoffIso) {
-      const r = await client.query(`DELETE FROM events WHERE received_at < $1`, [cutoffIso]);
-      return r.rowCount ?? 0;
+      const oldDeliveries = `SELECT d.id FROM deliveries d
+        JOIN events e ON e.id = d.event_id WHERE e.received_at < $1`;
+      const run = async (query) => {
+        await query(`UPDATE deliveries SET replay_of = NULL
+          WHERE replay_of IN (${oldDeliveries})`, [cutoffIso]);
+        await query(`DELETE FROM attempts WHERE delivery_id IN (${oldDeliveries})`, [cutoffIso]);
+        await query(`DELETE FROM deliveries
+          WHERE event_id IN (SELECT id FROM events WHERE received_at < $1)`, [cutoffIso]);
+        const r = await query(`DELETE FROM events WHERE received_at < $1`, [cutoffIso]);
+        return r.rowCount ?? 0;
+      };
+      if (typeof client.connect !== "function") return run(client.query.bind(client));
+      const conn = await client.connect();
+      try {
+        await conn.query("BEGIN");
+        const deleted = await run(conn.query.bind(conn));
+        await conn.query("COMMIT");
+        return deleted;
+      } catch (err) {
+        await conn.query("ROLLBACK").catch(() => {});
+        throw err;
+      } finally { conn.release?.(); }
     },
   };
 }

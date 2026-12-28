@@ -56,8 +56,15 @@ test("postgres adapter against a real database", { skip: !url && "DATABASE_URL n
     assert.equal(replayed.replayOf, c1.id);
     assert.equal(replayed.status, "pending");
 
-    // Retention actually deletes.
+    // Retention actually deletes, children first: the old event has
+    // deliveries, an attempt and a replay referencing them, so a plain
+    // event delete would fail the foreign keys.
     await pool.query(`UPDATE events SET received_at = now() - interval '40 days'`);
     assert.equal(await events.deleteOlderThan(new Date(Date.now() - 30 * 864e5).toISOString()), 1);
+    for (const table of ["events", "deliveries", "attempts"]) {
+      const left = await pool.query(`SELECT count(*)::int AS n FROM ${table}`);
+      assert.equal(left.rows[0].n, 0, `${table} empty after retention`);
+    }
+    assert.equal(await events.deleteOlderThan(new Date().toISOString()), 0);
   } finally { await pool.end(); }
 });
