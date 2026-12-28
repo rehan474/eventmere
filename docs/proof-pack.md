@@ -226,3 +226,15 @@ select the existing row). Duplicates return 200, first delivery 202.
 - `packages/db/src/index.mjs`
 - `scripts/sync-web-core.mjs`
 - `vercel.json`
+
+## v0.3.0 — Real PostgreSQL CI + hosted sandbox (52 tests + integration)
+
+- CI `integration` job runs a real PostgreSQL 16 service container and
+  `npm run test:integration`: schema, concurrent-duplicate dedupe (10 parallel
+  copies absorbed, original kept), two concurrent claims taking different
+  rows via `SKIP LOCKED`, attempt/DLQ/replay, retention delete. This replaces
+  the earlier fake-only caveat for the adapter.
+- Hosted sandbox `/api/sandbox` (Vercel function): stateless, sample data,
+  no storage, no outbound, user URLs rejected; 2 unit tests prove the pack
+  verdicts and unknown-scenario rejection.
+- Live page copy corrected to 52/52 and demo-vs-product honesty.
