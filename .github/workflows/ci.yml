@@ -32,3 +32,30 @@ jobs:
         with:
           languages: javascript-typescript
       - uses: github/codeql-action/analyze@107d1bed955603d0450c957e04541fd3660ec063
+
+  integration:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: eventmere
+          POSTGRES_PASSWORD: eventmere-ci-only
+          POSTGRES_DB: eventmere_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U eventmere -d eventmere_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgres://eventmere:eventmere-ci-only@localhost:5432/eventmere_test
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run test:integration
