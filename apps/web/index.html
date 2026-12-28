@@ -17,7 +17,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <div class="aurora" aria-hidden="true"></div>
 <header class="topbar">
-  <a class="brand" href="#top" aria-label="Eventmere home"><img src="logo.svg" alt="" width="38" height="38"><span>Eventmere</span><span class="pill">v0.2.0 live demo</span></a>
+  <a class="brand" href="#top" aria-label="Eventmere home"><img src="logo.svg" alt="" width="38" height="38"><span>Eventmere</span><span class="pill">v0.3.0 live demo + hosted sandbox</span></a>
   <nav aria-label="Primary">
     <a href="#simulator">Simulator</a><a href="#features">Features</a><a href="#roadmap">Roadmap</a>
     <a class="btn btn-dark" href="https://github.com/rehan474/eventmere">GitHub <span aria-hidden="true">↗</span></a>
@@ -34,7 +34,7 @@
       <a class="btn btn-glass" href="https://github.com/rehan474/eventmere">View the repo</a>
     </div>
     <ul class="stats" aria-label="Project status">
-      <li><strong>42/42</strong><span>tests passing</span></li>
+      <li><strong>52/52</strong><span>tests passing</span></li>
       <li><strong>M0–M5</strong><span>complete</span></li>
       <li><strong>MIT</strong><span>self-hosted</span></li>
       <li><strong>256KB</strong><span>payload cap</span></li>
@@ -84,9 +84,9 @@
   <div class="bento">
     <article class="glass card"><span class="tag done">✅ M1 tested</span><h3>Ingest + signature verdicts</h3><p>Raw-event capture over exact bytes. Standard Webhooks, Stripe-style and GitHub-style presets, dual-secret rotation, plain-language explanations, 300s tolerance.</p></article>
     <article class="glass card"><span class="tag done">✅ M1 tested</span><h3>Store-once dedupe</h3><p>Concurrent duplicates and replays proven: 25 parallel copies store exactly one event. 256KB cap, header-injection rejection, secrets never leak in verdicts.</p></article>
-    <article class="glass card"><span class="tag done">✅ M2 tested</span><h3>Worker delivery</h3><p>Leased Postgres queue, backoff with jitter, circuit breaker, dead-letter queue and safe linked replay. SSRF-safe delivery, https-only in production.</p></article>
+    <article class="glass card"><span class="tag done">✅ M2 tested</span><h3>Worker delivery</h3><p>Leased queue (PostgreSQL adapter, real-database CI), backoff with jitter, circuit breaker, dead-letter queue and safe linked replay. SSRF-safe delivery, https-only in production. The demo itself runs in-memory/sample data.</p></article>
     <article class="glass card"><span class="tag done">✅ M3 tested</span><h3>Simulator + scenario-as-code</h3><p>Versioned YAML against your own handler, probe markers polled every 500ms, JUnit XML and CI exit codes. Agent-callback pack included.</p></article>
-    <article class="glass card"><span class="tag done">✅ M4–M5 tested</span><h3>Command centre + MCP</h3><p>Live waterfall, signature lab, passkeys, scoped tokens, local stdio MCP tools, OpenTelemetry and code-first OpenAPI.</p></article>
+    <article class="glass card"><span class="tag done">✅ M4–M5 tested</span><h3>Command centre + MCP</h3><p>Signature lab, passkey enrolment/assertion core, scoped tokens, local stdio MCP tools, OpenTelemetry and code-first OpenAPI. Hosted sandbox at <code>/api/sandbox</code> is stateless sample data — not the full product.</p></article>
     <article class="glass card code-card"><span class="tag">Scenario</span><pre><code>name: duplicate completion is absorbed
 steps:
   - type: deliver
@@ -123,7 +123,7 @@ assertions:
     <li class="done"><strong>M4</strong><span>UI, auth, MCP, observability</span><em>done</em></li>
     <li class="done"><strong>M5</strong><span>Hardening + v0.1.0 release</span><em>done</em></li>
   </ol>
-  <p class="note">v0.2.0: core, worker, simulator, MCP, API, PostgreSQL adapter and passkey enrolment are implemented and tested (50 tests, zero runtime dependencies). This page is the static demo; the self-hosted product runs web + worker + PostgreSQL.</p>
+  <p class="note">v0.3.0: core, worker, simulator, MCP, API, PostgreSQL adapter (proven against a real PostgreSQL service in CI) and passkey enrolment are implemented and tested (52 tests + real-database integration, zero runtime dependencies). This page plus the stateless <code>/api/sandbox</code> endpoint are the hosted demo; the self-hosted product runs web + worker + PostgreSQL. No custom domain — Vercel only.</p>
 </section>
 </main>
 <footer>
