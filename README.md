@@ -43,7 +43,7 @@ Eventmere is built to prove handler behaviour before that happens:
 <p align="center"><em>Design mockup with sample data — not a product screenshot. Tide Glass: aqua-tinted glass surfaces, ink text, teal confirms, tangerine acts, rose stops. WCAG 2.2 AA contrast, mobile tap/focus/scroll equivalents for every hover effect.</em></p>
 
 <p align="center">
-  <img src="assets/logo.svg" alt="Eventmere logo" width="72">
+  <img src="assets/logo-dark.svg" alt="Eventmere logo" width="260">
   &nbsp;&nbsp;
   <img src="assets/favicon.svg" alt="Eventmere favicon mark" width="32">
 </p>
