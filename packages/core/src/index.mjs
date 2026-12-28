@@ -122,6 +122,8 @@ export {
   ingestEvent,
 } from "./ingest.mjs";
 
+export { passkeyDefaults, createChallengeStore, registrationOptions, authenticationOptions,
+  verifyRegistration, verifyAssertion, derToRaw, base64UrlToBytes } from "./passkey.mjs";
 export { deliveryDefaults, isPrivateIp, validateDestinationUrl, parseRetryAfterMs,
   filterDeliveryHeaders, signDelivery, createMemoryDeliveryStore, attemptDelivery, runWorkerOnce } from "./delivery.mjs";
 export { parseScenarioYaml, agentCallbackPack, createSampleHandler, runSimulation,

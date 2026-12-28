@@ -152,8 +152,21 @@ select the existing row). Duplicates return 200, first delivery 202.
 - M4 UI: Tide Glass static demo at https://eventmere.vercel.app running
   the shared core (`apps/web/core/`, synced by `scripts/sync-web-core.mjs`).
 
-Honest limit: stores are in-memory; `packages/db/schema.sql` carries the
-PostgreSQL schema and claim contract for the adapter step.
+## v0.2.0 — PostgreSQL adapter + passkey (8 more tests, 50 total)
+
+- Postgres adapter tested against a recording pg-compatible fake:
+  atomic `ON CONFLICT` insertOnce + duplicate fallback, `SKIP LOCKED`
+  claim with lease expiry and circuit guard, finish/circuit update,
+  health check. No live PostgreSQL was available in the build
+  environment, so a real-database integration run is still owed before
+  production claims; SQL is parameterised throughout.
+- Passkey: ES256 options, enrolment challenge/origin/RP checks with
+  single-use challenge, wrong-origin rejection, and assertion
+  verification against a real WebCrypto ECDSA signature with counter
+  clone detection.
+- Name gate 2026-12-28 (no spend): npm unclaimed; no NS/A for
+  .com/.io/.dev/.app/.co; RDAP blocked (403), trademark inconclusive.
+  Availability/clearance not claimed.
 
 ## Files (56)
 

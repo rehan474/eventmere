@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/rehan474/eventmere/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/rehan474/eventmere/actions/workflows/ci.yml/badge.svg"></a>
-  <img alt="Status: v0.1.0" src="https://img.shields.io/badge/status-v0.1.0-0F766E">
+  <img alt="Status: v0.2.0" src="https://img.shields.io/badge/status-v0.2.0-0F766E">
   <img alt="Node 24+" src="https://img.shields.io/badge/node-%3E%3D24-0F766E">
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-native-0C1F1C">
   <a href="LICENSE"><img alt="Licence: MIT" src="https://img.shields.io/badge/licence-MIT-134E4A"></a>
@@ -17,7 +17,7 @@
   Receive · verify · dedupe · deliver · retry · replay · <strong>break it on purpose</strong>
 </p>
 
-> **v0.1.0 — M0–M5 complete.** Ingest, delivery worker, simulator, scenario runner, signature lab, MCP tools, OpenAPI and the Tide Glass UI are implemented with **42 tests and zero runtime dependencies**. Live demo: [eventmere.vercel.app](https://eventmere.vercel.app). Honest limit: the PostgreSQL schema and claim contract are included, but the Postgres store adapter is the remaining production step — the shipped stores are in-memory (tests, simulator, local runs).
+> **v0.2.0 — M0–M5 plus production stores.** Ingest, delivery worker, simulator, scenario runner, signature lab, MCP tools, OpenAPI, Tide Glass UI, a PostgreSQL store adapter (atomic dedupe, `SKIP LOCKED` leased claim, circuit state) and passkey enrolment/assertion verification are implemented with **50 tests and zero runtime dependencies** — inject any pg-compatible client. Live demo: [eventmere.vercel.app](https://eventmere.vercel.app) (static demo; the self-hosted product runs web + worker + PostgreSQL).
 
 ---
 
@@ -63,7 +63,8 @@ Eventmere is built to prove handler behaviour before that happens:
 | Signature lab | Browser-only verify/tamper playground; secret never leaves the browser | ✅ M3, live |
 | Agent-callback pack | Duplicate completion, out-of-order progress, callback after cancellation, stale replay, thin-payload reconciliation, requires-action idle | ✅ M3, tested |
 | MCP tools | Local stdio, scoped read/simulate token: `inspect_recent_events`, `explain_signature_failure`, `list_dlq`, `run_sandbox_scenario` | ✅ M5, tested |
-| Auth | Scoped hashed tokens, session cookie + CSRF, login throttling, single-use recovery codes | ✅ M5 core, tested |
+| Auth | Scoped hashed tokens, session cookie + CSRF, login throttling, single-use recovery codes, passkey enrolment + assertion (ES256, single-use challenge, counter clone check) | ✅ tested |
+| PostgreSQL adapter | Atomic `ON CONFLICT` dedupe, `FOR UPDATE SKIP LOCKED` leased claim with expiry, circuit breaker state, DLQ/replay, retention delete | ✅ tested (injected pg-compatible client) |
 | Observability | OpenTelemetry traceparent + OTLP payload, queue metrics from real delivery rows | ✅ M5, tested |
 | API | OpenAPI 3.1 spec + handler, replay auth and idempotency | ✅ M5, tested |
 
@@ -121,14 +122,14 @@ assertions:
 
 The runner polls your probe endpoint — `GET` returning `{"markers":{"job-completed":1}}` — every `500ms` up to `10s` by default, so eventual consistency is handled honestly. Assertions are **observed counts only**: Eventmere provides at-least-once delivery, ordering is not guaranteed, and exactly-once is never claimed.
 
-## Quickstart (v0.1.0)
+## Quickstart (v0.2.0)
 
 Requirements: Node.js 24+. The core package has no runtime dependencies. PostgreSQL is the only required infrastructure for the full stack (`docker-compose.yml` + `packages/db/schema.sql`); tests and the simulator need no database.
 
 ```bash
 git clone https://github.com/rehan474/eventmere.git
 cd eventmere
-npm test        # 42 tests, no dependencies
+npm test        # 50 tests, no dependencies
 npm run simulate  # run the duplicate-completion scenario in the simulator
 node examples/sample-handler.mjs &  # sample handler + probe on :8787
 node packages/core/src/cli.mjs scenario examples/scenarios/duplicate-completion.yaml --target http://localhost:8787/hook --probe http://localhost:8787/probe --junit junit.xml
@@ -174,7 +175,7 @@ Eventmere is not a hosted webhook gateway and does not try to replace one.
 | Scenario-as-code vs your endpoint | Core feature | Not the focus | Not the focus |
 | Agent-callback failure pack | Core feature | — | — |
 | Stack | TypeScript + PostgreSQL only | Go + multiple infra options | Varies |
-| Status | v0.1.0, in-memory stores; Postgres adapter next | Production | Production |
+| Status | v0.2.0, Postgres adapter + passkey; in-memory for tests/demo | Production | Production |
 
 Existing tools cover parts of this space well. Eventmere's wedge is handler-proof for asynchronous agent callbacks in a small TypeScript/PostgreSQL self-host. No first/only claims — if a comparison here is wrong, open an issue and it will be corrected.
 

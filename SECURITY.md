@@ -6,7 +6,7 @@ Please report suspected vulnerabilities privately to the repository owner instea
 
 ## Security model
 
-- No public sign-up. The first admin is bootstrapped from environment configuration.
+- No public sign-up. The first admin is bootstrapped from environment configuration. Passkey enrolment happens after bootstrap: ES256, single-use expiring challenges, origin and RP-ID checks, signature-counter clone detection.
 - Secrets are shown once and stored encrypted at rest.
 - Server-side delivery and replay must block private, loopback, link-local, metadata, and IPv4-mapped IPv6 destinations. There is no localhost exception for server delivery.
 - The local scenario runner is different: it runs in the user's own environment and may target localhost there. Targets are the user's responsibility, secrets come from the environment, and reports must redact them.

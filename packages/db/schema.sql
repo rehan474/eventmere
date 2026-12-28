@@ -52,6 +52,11 @@ CREATE TABLE sessions (
   id text PRIMARY KEY, admin_email text NOT NULL, expires_at timestamptz NOT NULL,
   created_at timestamptz NOT NULL DEFAULT now()
 );
+CREATE TABLE passkey_credentials (
+  id text PRIMARY KEY, admin_email text NOT NULL, public_key_jwk jsonb NOT NULL,
+  counter bigint NOT NULL DEFAULT 0, user_verified boolean NOT NULL DEFAULT false,
+  created_at timestamptz NOT NULL DEFAULT now(), last_used_at timestamptz
+);
 CREATE TABLE audit_log (
   id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, actor text NOT NULL
     CHECK (actor IN ('admin','api-token','mcp-token')),

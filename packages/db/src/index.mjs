@@ -9,6 +9,7 @@ export const schemaTables = [
   "api_tokens",
   "sessions",
   "audit_log",
+  "passkey_credentials",
 ];
 
 // M1 store contract (see packages/core ingestEvent): the PostgreSQL
@@ -23,3 +24,5 @@ export const eventStoreContract = Object.freeze({
   payloadColumnType: "bytea",
   insertOnceAtomic: true,
 });
+
+export { createPostgresEventStore, createPostgresDeliveryStore, checkPostgresHealth, mapEventRow, mapDeliveryRow } from "./postgres.mjs";
