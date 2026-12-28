@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.3.0 — Real PostgreSQL CI and hosted sandbox (2026-12-28)
+
+- Real-database integration test (`packages/db/test/postgres.integration.test.mjs`)
+  run in CI against a PostgreSQL 16 service container: schema apply, atomic
+  dedupe under concurrent duplicates, concurrent `SKIP LOCKED` claims taking
+  different rows, DLQ + linked replay, retention delete. `pg` is a pinned
+  devDependency for this test only; runtime stays dependency-free.
+- Hosted sandbox: stateless Vercel function at `/api/sandbox` runs the
+  agent-callback pack through the shared core and returns observed-count
+  verdicts. Sample data only, stores nothing, makes no outbound calls and
+  rejects user URLs, so it cannot be used as an SSRF relay. It is a demo,
+  not the self-hosted product.
+- Live copy honesty: demo page now shows 52/52, labels the sandbox and
+  in-memory demo clearly, and no longer implies a hosted full product.
+- 52 tests + real-database integration, zero runtime dependencies.
+- No custom domain bought or configured; Vercel only.
+
 ## 0.2.0 — PostgreSQL adapter and passkey enrolment (2026-12-28)
 
 - PostgreSQL store adapter (`packages/db/src/postgres.mjs`): atomic
