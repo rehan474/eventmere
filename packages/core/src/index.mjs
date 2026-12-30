@@ -126,7 +126,7 @@ export { passkeyDefaults, createChallengeStore, registrationOptions, authenticat
   verifyRegistration, verifyAssertion, derToRaw, base64UrlToBytes } from "./passkey.mjs";
 export { deliveryDefaults, isPrivateIp, validateDestinationUrl, parseRetryAfterMs,
   filterDeliveryHeaders, signDelivery, createMemoryDeliveryStore, attemptDelivery, runWorkerOnce } from "./delivery.mjs";
-export { parseScenarioYaml, agentCallbackPack, createSampleHandler, runSimulation,
+export { parseScenarioYaml, agentCallbackPack, createSampleHandler, runSimulation, runPack,
   runScenarioAgainstTarget, toJUnitXml } from "./scenario.mjs";
 export { sha256Hex, randomToken, createScopedToken, verifyScopedToken, sessionCookie,
   csrfToken, verifyCsrf, createLoginThrottle, createRecoveryCodes, consumeRecoveryCode,

@@ -3,10 +3,11 @@
 // Usage:
 //   eventmere scenario <file.yaml> --target <url> --probe <url> [--junit out.xml]
 //   eventmere simulate <file.yaml>
+//   eventmere pack [--junit out.xml]   (all six agent-callback scenarios)
 //   eventmere mcp   (token via EVENTMERE_MCP_TOKEN, hash via EVENTMERE_MCP_TOKEN_HASH)
 import { readFile, writeFile } from "node:fs/promises";
 import { createInterface } from "node:readline";
-import { parseScenarioYaml, runSimulation, runScenarioAgainstTarget, toJUnitXml, agentCallbackPack } from "./scenario.mjs";
+import { parseScenarioYaml, runSimulation, runScenarioAgainstTarget, toJUnitXml, agentCallbackPack, runPack } from "./scenario.mjs";
 import { createMcpHandler } from "./platform.mjs";
 import { createMemoryDeliveryStore } from "./delivery.mjs";
 import { createMemoryEventStore } from "./ingest.mjs";
@@ -19,6 +20,16 @@ if (command === "simulate") {
   const result = runSimulation(scenario);
   console.log(JSON.stringify(result, null, 2));
   process.exit(result.passed ? 0 : 1);
+} else if (command === "pack") {
+  const junitFlag = process.argv.indexOf("--junit");
+  if (junitFlag !== -1 && !process.argv[junitFlag + 1]) {
+    console.error("Usage: eventmere pack [--junit out.xml]");
+    process.exit(2);
+  }
+  const pack = runPack();
+  console.log(JSON.stringify(pack, null, 2));
+  if (junitFlag !== -1) await writeFile(process.argv[junitFlag + 1], toJUnitXml(pack.results));
+  process.exit(pack.exitCode);
 } else if (command === "scenario") {
   const scenario = parseScenarioYaml(await readFile(file, "utf8"));
   const result = await runScenarioAgainstTarget(scenario, {
@@ -38,6 +49,6 @@ if (command === "simulate") {
     process.stdout.write(JSON.stringify(response) + "\n");
   }
 } else {
-  console.error("Usage: eventmere <simulate|scenario|mcp> ...");
+  console.error("Usage: eventmere <simulate|pack|scenario|mcp> ...");
   process.exit(2);
 }

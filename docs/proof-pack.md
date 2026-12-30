@@ -238,3 +238,13 @@ select the existing row). Duplicates return 200, first delivery 202.
   no storage, no outbound, user URLs rejected; 2 unit tests prove the pack
   verdicts and unknown-scenario rejection.
 - Live page copy corrected to 52/52 and demo-vs-product honesty.
+
+## Unreleased — pack command (59 tests)
+
+- `eventmere pack [--junit out.xml]` / `runPack`: all six scenarios in one
+  call, fresh handler per scenario, observed-count verdicts, exit code.
+- Failure-path tests: partial failure flips exit code while others run;
+  malformed and duplicate-named scenarios fail in place with JUnit detail;
+  empty/non-array pack never reports a false green; probe timeout and
+  malformed probe payload exit 1 instead of crashing; CLI pack exits 0
+  with a 6-test JUnit file and exits 2 on a missing `--junit` value.

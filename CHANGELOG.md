@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- `eventmere pack [--junit out.xml]`: runs all six agent-callback
+  scenarios in one command with observed-count verdicts and a CI exit
+  code (`runPack` in core). Failure paths are results, not crashes:
+  a malformed or duplicate-named scenario fails in place while the
+  rest still run, an empty pack never reports a false green, and a
+  probe timeout or malformed probe payload exits 1 with JUnit detail.
+  59 tests.
+
 ## 0.3.0 — Real PostgreSQL CI and hosted sandbox (2026-12-28)
 
 - Real-database integration test (`packages/db/test/postgres.integration.test.mjs`)

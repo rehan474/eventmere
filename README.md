@@ -17,7 +17,7 @@
   Receive · verify · dedupe · deliver · retry · replay · <strong>break it on purpose</strong>
 </p>
 
-> **v0.3.0 — M0–M5 plus production stores and hosted sandbox.** Ingest, delivery worker, simulator, scenario runner, signature lab, MCP tools, OpenAPI, Tide Glass UI, a PostgreSQL store adapter (atomic dedupe, `SKIP LOCKED` leased claim, circuit state — proven against a **real PostgreSQL service in CI**, not only a fake) and passkey enrolment/assertion verification are implemented with **52 tests + real-database integration and zero runtime dependencies** — inject any pg-compatible client. Live demo: [eventmere.vercel.app](https://eventmere.vercel.app) with a stateless hosted sandbox at `/api/sandbox` (sample data, stores nothing, calls no user URLs — a demo, not the full product; the self-hosted product runs web + worker + PostgreSQL). No custom domain; Vercel only.
+> **v0.3.0 — M0–M5 plus production stores and hosted sandbox.** Ingest, delivery worker, simulator, scenario runner, signature lab, MCP tools, OpenAPI, Tide Glass UI, a PostgreSQL store adapter (atomic dedupe, `SKIP LOCKED` leased claim, circuit state — proven against a **real PostgreSQL service in CI**, not only a fake) and passkey enrolment/assertion verification are implemented with **59 tests + real-database integration and zero runtime dependencies** — inject any pg-compatible client. Live demo: [eventmere.vercel.app](https://eventmere.vercel.app) with a stateless hosted sandbox at `/api/sandbox` (sample data, stores nothing, calls no user URLs — a demo, not the full product; the self-hosted product runs web + worker + PostgreSQL). No custom domain; Vercel only.
 
 ---
 
@@ -130,9 +130,10 @@ Requirements: Node.js 24+. The core package has no runtime dependencies. Postgre
 ```bash
 git clone https://github.com/rehan474/eventmere.git
 cd eventmere
-npm test        # 52 tests, no runtime dependencies
+npm test        # 59 tests, no runtime dependencies
 npm run test:integration  # real PostgreSQL (needs DATABASE_URL; runs in CI)
 npm run simulate  # run the duplicate-completion scenario in the simulator
+node packages/core/src/cli.mjs pack --junit pack.xml  # all six callback scenarios, CI exit code
 node examples/sample-handler.mjs &  # sample handler + probe on :8787
 node packages/core/src/cli.mjs scenario examples/scenarios/duplicate-completion.yaml --target http://localhost:8787/hook --probe http://localhost:8787/probe --junit junit.xml
 ```
