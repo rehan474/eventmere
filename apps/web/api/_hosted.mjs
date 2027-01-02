@@ -219,6 +219,18 @@ export async function runHostedSelfTest({ config, client, fetchImpl = fetch, res
     authorization: "", fetchImpl, resolve });
   const tick = await runHostedWorkerTick({ config, client,
     authorization: `Bearer ${config.workerSecret}`, fetchImpl, resolve });
+  let delivery = null;
+  try {
+    const db = client ?? (await getPool(config.databaseUrl));
+    const r = await db.query(
+      `SELECT d.status, count(a.id)::int AS attempts
+       FROM deliveries d LEFT JOIN attempts a ON a.delivery_id = d.id
+       WHERE d.event_id = $1 GROUP BY d.status, d.created_at
+       ORDER BY d.created_at DESC LIMIT 1`,
+      [first.json.eventId ?? duplicate.json.eventId],
+    );
+    if (r.rows[0]) delivery = { status: r.rows[0].status, attempts: r.rows[0].attempts };
+  } catch { delivery = null; }
   const ok = [202, 200].includes(first.status) &&
     duplicate.status === 200 && duplicate.json.duplicate === true &&
     tampered.status === 401 && unauthTick.status === 401 &&
@@ -232,6 +244,7 @@ export async function runHostedSelfTest({ config, client, fetchImpl = fetch, res
     workerTickUnauthenticated: { status: unauthTick.status },
     workerTick: { status: tick.status, worked: tick.json.worked ?? null,
       outcomes: tick.json.outcomes ?? [] },
+    delivery,
     semantics: "observed-count",
   } };
 }
