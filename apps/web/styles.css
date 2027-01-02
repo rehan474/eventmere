@@ -336,3 +336,16 @@ footer nav{flex-wrap:nowrap;gap:14px;font-size:.94rem}
   .live-chip{transition:background .3s var(--ease)}
   .live-chip:hover{background:rgba(45,212,191,.32)}
 }
+
+/* Professional colour discipline: one palette only.
+   Ink teal + teal + cyan accent + burnt-orange CTA + warm neutrals. */
+:root{--act:#BC3F0B;--teal:#0F766E;--teal2:#14B8A6;--ink:#0C1F1C;--muted:#405650;--bg:#EDF3F1}
+.bento .card,.bento .card:nth-child(n){border-top:4px solid var(--teal2)}
+.bento .card:nth-child(6){border-top-color:var(--act)}
+.bento .card .tag,.bento .card:nth-child(n) .tag{background:rgba(15,118,110,.13);color:#0B4F49}
+.code-card .tag{background:rgba(45,212,191,.2);color:#99F6E4}
+#packGrid .card{border-top-color:var(--teal2)}
+.sim{border-top-color:var(--act)}
+.lab-card{border-top-color:var(--teal)}
+.road li.next{border-top-color:var(--act)}
+.card:hover h3{color:#0B4F49}
