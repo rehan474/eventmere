@@ -17,7 +17,7 @@
   Receive · verify · dedupe · deliver · retry · replay · <strong>break it on purpose</strong>
 </p>
 
-> **v0.3.0 — M0–M5, production stores, hosted sandbox and a live hosted instance.** Ingest, delivery worker, simulator, scenario runner, signature lab, MCP tools, OpenAPI, Tide Glass UI, a PostgreSQL store adapter (atomic dedupe, `SKIP LOCKED` leased claim, circuit state — proven against a **real PostgreSQL service in CI**, not only a fake) and passkey enrolment/assertion verification are implemented with **64 tests + real-database integration; core has zero runtime dependencies** — inject any pg-compatible client (the hosted functions use `pg`). Live: [eventmere.vercel.app](https://eventmere.vercel.app) — stateless hosted sandbox at `/api/sandbox` (sample data, stores nothing) plus a hosted instance (`/api/health`, `/api/ingest`, `/api/worker-tick`) backed by Supabase PostgreSQL with a Render delivery worker, all on free tiers. Hosted limits, honestly: one env-configured source/destination, free-tier spin-down/pausing, no multi-tenancy or billing yet; the self-hosted product runs web + worker + PostgreSQL. No custom domain; Vercel only.
+> **v0.3.0 — M0–M5, production stores, hosted sandbox and a live hosted instance.** Ingest, delivery worker, simulator, scenario runner, signature lab, MCP tools, OpenAPI, Tide Glass UI, a PostgreSQL store adapter (atomic dedupe, `SKIP LOCKED` leased claim, circuit state — proven against a **real PostgreSQL service in CI**, not only a fake) and passkey enrolment/assertion verification are implemented with **65 tests + real-database integration; core has zero runtime dependencies** — inject any pg-compatible client (the hosted functions use `pg`). Live: [eventmere.vercel.app](https://eventmere.vercel.app) — stateless hosted sandbox at `/api/sandbox` (sample data, stores nothing) plus a hosted instance (`/api/health`, `/api/ingest`, `/api/worker-tick`) backed by Supabase PostgreSQL with a Render delivery worker, all on free tiers. Hosted limits, honestly: one env-configured source/destination, free-tier spin-down/pausing, no multi-tenancy or billing yet; the self-hosted product runs web + worker + PostgreSQL. No custom domain; Vercel only.
 
 ---
 
@@ -131,7 +131,7 @@ Requirements: Node.js 24+. The core package has no runtime dependencies. Postgre
 ```bash
 git clone https://github.com/rehan474/eventmere.git
 cd eventmere
-npm test        # 64 tests
+npm test        # 65 tests
 npm run test:integration  # real PostgreSQL (needs DATABASE_URL; runs in CI)
 npm run simulate  # run the duplicate-completion scenario in the simulator
 node packages/core/src/cli.mjs pack --junit pack.xml  # all six callback scenarios, CI exit code

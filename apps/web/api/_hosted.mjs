@@ -184,3 +184,54 @@ export async function readRawBody(req, maxBytes = 256 * 1024) {
   }
   return Buffer.concat(chunks);
 }
+
+// Signed end-to-end self-test. Uses a fixed event id, so repeat calls are
+// absorbed as duplicates and cannot spam the database: at most one test
+// event and one delivery to the configured destination ever exist.
+// Secrets are used internally only and never returned.
+export async function runHostedSelfTest({ config, client, fetchImpl = fetch, resolve = resolveAll }) {
+  if (!config.sourceSecret || !config.destinationUrl || !config.workerSecret ||
+      (!config.databaseUrl && !client)) {
+    return { status: 503, json: { ok: false, error: "hosted instance is not configured" } };
+  }
+  if (config.preset !== "standard-webhooks") {
+    return { status: 501, json: { ok: false, error: "self-test supports standard-webhooks preset" } };
+  }
+  const { createHmac } = await import("node:crypto");
+  const id = "msg_selftest_v1";
+  const timestamp = String(Math.floor(Date.now() / 1000));
+  const rawBody = Buffer.from(JSON.stringify({
+    type: "eventmere.e2e.test", data: { note: "hosted end-to-end proof" },
+  }));
+  const key = Buffer.from(config.sourceSecret.replace(/^whsec_/, ""), "base64");
+  const signature = "v1," + createHmac("sha256", key)
+    .update(`${id}.${timestamp}.`).update(rawBody).digest("base64");
+  const headers = {
+    "webhook-id": id, "webhook-timestamp": timestamp,
+    "webhook-signature": signature,
+  };
+  const first = await handleHostedIngest({ config, client, headers, rawBody });
+  const duplicate = await handleHostedIngest({ config, client, headers, rawBody });
+  const tampered = await handleHostedIngest({ config, client,
+    headers: { ...headers, "webhook-signature": "v1," + Buffer.alloc(32).toString("base64") },
+    rawBody });
+  const unauthTick = await runHostedWorkerTick({ config, client,
+    authorization: "", fetchImpl, resolve });
+  const tick = await runHostedWorkerTick({ config, client,
+    authorization: `Bearer ${config.workerSecret}`, fetchImpl, resolve });
+  const ok = [202, 200].includes(first.status) &&
+    duplicate.status === 200 && duplicate.json.duplicate === true &&
+    tampered.status === 401 && unauthTick.status === 401 &&
+    tick.status === 200;
+  return { status: ok ? 200 : 500, json: {
+    ok,
+    ingest: { status: first.status, duplicate: first.json.duplicate ?? null,
+      deliveryQueued: Boolean(first.json.deliveryId) },
+    duplicate: { status: duplicate.status, absorbed: duplicate.json.duplicate === true },
+    tampered: { status: tampered.status },
+    workerTickUnauthenticated: { status: unauthTick.status },
+    workerTick: { status: tick.status, worked: tick.json.worked ?? null,
+      outcomes: tick.json.outcomes ?? [] },
+    semantics: "observed-count",
+  } };
+}

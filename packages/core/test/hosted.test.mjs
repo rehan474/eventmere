@@ -180,3 +180,21 @@ test("worker: in-memory without DATABASE_URL, health endpoint serves", async () 
     server.close();
   }
 });
+
+test("self-test: not configured and preset guard, no secrets returned", async () => {
+  const { runHostedSelfTest } = await import("../../../apps/web/api/_hosted.mjs");
+  const empty = await runHostedSelfTest({ config: {
+    databaseUrl: "", sourceId: "hosted", preset: "standard-webhooks",
+    sourceSecret: "", destinationId: "d", destinationUrl: "",
+    signingSecret: "", workerSecret: "",
+  } });
+  assert.equal(empty.status, 503);
+  const wrongPreset = await runHostedSelfTest({ config: {
+    databaseUrl: "postgres://x", sourceId: "hosted", preset: "stripe",
+    sourceSecret: "whsec_ZGVtb19zZWNyZXQ=", destinationId: "d",
+    destinationUrl: "https://example.com/hook",
+    signingSecret: "s", workerSecret: "w",
+  } });
+  assert.equal(wrongPreset.status, 501);
+  assert.ok(!JSON.stringify(wrongPreset).includes("whsec_"));
+});
