@@ -22,7 +22,7 @@
 <div class="reading-progress" aria-hidden="true"></div>
 <div class="aurora" aria-hidden="true"></div>
 <header class="topbar">
-  <a class="brand" href="#top" aria-label="Eventmere home"><img src="logo.svg" alt="" width="38" height="38"><span>Eventmere</span><span class="pill">v0.3.0 hosted instance live</span></a>
+  <a class="brand" href="#top" aria-label="Eventmere home"><img src="logo.svg" alt="" width="38" height="38"><span>Eventmere</span><span class="pill">v0.3.0</span></a>
   <nav aria-label="Primary">
     <a href="#simulator">Simulator</a><a href="#features">Features</a><a href="#roadmap">Roadmap</a>
     <a class="btn btn-dark" href="https://github.com/rehan474/eventmere">GitHub <span aria-hidden="true">↗</span></a>
@@ -42,7 +42,7 @@
     <ul class="stats" aria-label="Project status">
       <li><strong>64/64</strong><span>tests passing</span></li>
       <li><strong>M0–M5</strong><span>complete</span></li>
-      <li><strong>Hosted</strong><span>live · free tiers</span></li>
+      <li><strong>Free</strong><span>Vercel · Supabase · Render</span></li>
       <li><strong>256 KB</strong><span>payload cap</span></li>
     </ul>
   </div>
@@ -128,6 +128,7 @@ assertions:
     <li class="done"><strong>M3</strong><span>Simulator, scenarios, signature lab</span><em>done</em></li>
     <li class="done"><strong>M4</strong><span>UI, auth, MCP, observability</span><em>done</em></li>
     <li class="done"><strong>M5</strong><span>Hardening + v0.1.0 release</span><em>done</em></li>
+    <li class="next"><strong>Next</strong><span>Hosted hardening: signed end-to-end proof, multi-source config</span><em>in progress</em></li>
   </ol>
   <p class="note">v0.3.0: core, worker, simulator, MCP, API, PostgreSQL adapter (proven against a real PostgreSQL service in CI) and passkey enrolment are implemented and tested (64 tests + real-database integration). This page, the stateless <code>/api/sandbox</code> endpoint and the hosted instance (<code>/api/health</code>, <code>/api/ingest</code>, <code>/api/worker-tick</code> on Vercel + Supabase PostgreSQL + Render worker, free tiers) are live. Honest hosted limits: one env-configured source/destination, free-tier spin-down/pausing, no multi-tenancy yet; the self-hosted product runs web + worker + PostgreSQL. No custom domain — Vercel only.</p>
 </section>

@@ -185,3 +185,20 @@ footer a{text-underline-offset:3px}
 .road li.done em{color:#0B4F49;font-weight:800}
 .card code{background:rgba(12,31,28,.08);padding:1px 6px;border-radius:6px;font-size:.86em}
 .code-card code{background:transparent;padding:0}
+
+/* Retest issue fixes: contrast, redundancy, empty space, header ghosting. */
+.topbar{background:rgba(237,243,241,.92)}
+.hero .lede{max-width:54ch;text-shadow:0 1px 12px rgba(12,31,28,.65)}
+.hero h1{text-shadow:0 2px 18px rgba(12,31,28,.55)}
+.hero .btn-glass{background:rgba(12,31,28,.55);border-color:rgba(237,246,243,.55)}
+.hero .stats li{border-top-color:rgba(237,246,243,.55)}
+.hero .stats span{color:rgba(237,246,243,.92)}
+.hero .tide-card{background:rgba(12,31,28,.72)}
+.bento{align-items:start}
+#packGrid .card p{white-space:pre-line}
+.road li.next{border-top-color:var(--act);background:linear-gradient(180deg,rgba(188,63,11,.12),rgba(255,255,255,.35))}
+.road li.next em{color:#9A3412;font-weight:800}
+footer{padding-bottom:30px}
+footer p{color:rgba(237,246,243,.88)}
+@media(max-width:860px){.stats{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:560px){.stats{grid-template-columns:1fr 1fr}}

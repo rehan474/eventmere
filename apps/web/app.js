@@ -63,7 +63,7 @@ for (const scenario of agentCallbackPack) {
   const title = document.createElement('h3'); title.textContent = scenario.name;
   const body = document.createElement('p');
   body.textContent = (r.passed ? '✅ Pass' : '❌ Fail') + ' · ' +
-    r.assertions.map(a => `${a.marker}: observed ${a.observed} / expected ${a.expected}`).join('; ');
+    r.assertions.map(a => `${a.marker}: observed ${a.observed} / expected ${a.expected}`).join('\n');
   card.append(tag, title, body); grid.append(card);
 }
 async function lab(tamper) {
