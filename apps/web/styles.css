@@ -298,3 +298,12 @@ footer p{white-space:nowrap}
   footer p{white-space:normal}
   .stats span{white-space:normal}
 }
+
+/* Final hero/footer polish at laptop widths. */
+@media(min-width:721px) and (max-width:1120px){
+  .hero h1{font-size:clamp(2.3rem,5.4vw,3.35rem);max-width:21ch}
+  .hero .lede{max-width:48ch}
+  .hero{padding-top:44px}
+}
+footer nav{flex-wrap:nowrap;gap:14px;font-size:.94rem}
+.card code{padding:0 4px}
