@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/rehan474/eventmere/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/rehan474/eventmere/actions/workflows/ci.yml/badge.svg"></a>
-  <img alt="Status: v0.2.0" src="https://img.shields.io/badge/status-v0.3.0-0F766E">
+  <img alt="Status: v0.3.0" src="https://img.shields.io/badge/status-v0.3.0-0F766E">
   <img alt="Node 24+" src="https://img.shields.io/badge/node-%3E%3D24-0F766E">
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-native-0C1F1C">
   <a href="LICENSE"><img alt="Licence: MIT" src="https://img.shields.io/badge/licence-MIT-134E4A"></a>
