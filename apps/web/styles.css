@@ -150,3 +150,38 @@ footer .brand{color:#F4FAF8}
   .live-chip{display:none}
   h2{font-size:1.85rem}
 }
+
+/* Typography + button/function audit pass. */
+body{font-family:Inter,ui-sans-system,system-ui,-apple-system,"Segoe UI",sans-serif;font-feature-settings:"ss01","cv11";text-rendering:optimizeLegibility}
+h1,h2,h3,.brand,.stats strong,.count{font-family:Inter,ui-sans-system,system-ui,sans-serif}
+code,pre,.log li,.log-mini span,.card-head,#packGrid .card p,#labVerdict,.lab-card input{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,monospace}
+p{max-wrap:pretty}
+.btn{min-height:46px;justify-content:center;letter-spacing:-.01em}
+.btn span[aria-hidden]{transition:transform .32s var(--ease)}
+.btn:hover span[aria-hidden]{transform:translate(2px,-1px)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none!important;box-shadow:none}
+nav a.active{color:var(--teal)}
+nav a.active::after{transform:scaleX(1)}
+.eyebrow{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:700}
+.tag{font-family:"JetBrains Mono",ui-monospace,monospace}
+footer a{text-underline-offset:3px}
+
+/* Card colour system: supportive accents, not one colour everywhere. */
+.bento .card{border-top:4px solid var(--teal2)}
+.bento .card:nth-child(2){border-top-color:#F59E0B}
+.bento .card:nth-child(3){border-top-color:var(--act)}
+.bento .card:nth-child(4){border-top-color:#7C3AED}
+.bento .card:nth-child(5){border-top-color:#0284C7}
+.bento .card:nth-child(6){border-top-color:#2DD4BF}
+.bento .card:nth-child(2) .tag{background:rgba(245,158,11,.18);color:#92400E}
+.bento .card:nth-child(3) .tag{background:rgba(188,63,11,.14);color:#9A3412}
+.bento .card:nth-child(4) .tag{background:rgba(124,58,237,.14);color:#5B21B6}
+.bento .card:nth-child(5) .tag{background:rgba(2,132,199,.14);color:#075985}
+#packGrid .card{border-top:4px solid var(--teal2);background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(237,246,243,.5))}
+.sim{border-top:4px solid var(--act)}
+.lab-card{border-top:4px solid #7C3AED}
+.tide-card{border-top:4px solid rgba(45,212,191,.7)}
+.road li.done{border-top-color:var(--teal);background:linear-gradient(180deg,rgba(20,184,166,.12),rgba(255,255,255,.35))}
+.road li.done em{color:#0B4F49;font-weight:800}
+.card code{background:rgba(12,31,28,.08);padding:1px 6px;border-radius:6px;font-size:.86em}
+.code-card code{background:transparent;padding:0}

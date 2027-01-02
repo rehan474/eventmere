@@ -16,8 +16,18 @@ function render(msg) {
   verdictText.textContent = msg;
   bar.setAttribute('aria-valuenow', Math.min(runs, 1));
   bar.querySelector('i').style.width = (Math.min(runs, 1) * 100) + '%';
+  if (typeof syncButtons === 'function') syncButtons();
 }
-document.getElementById('sendBtn').addEventListener('click', () => {
+const sendBtn = document.getElementById('sendBtn');
+const dupBtn = document.getElementById('dupBtn');
+const resetBtn = document.getElementById('resetBtn');
+function syncButtons() {
+  dupBtn.disabled = !stored;
+  resetBtn.disabled = seq === 0;
+  sendBtn.textContent = stored ? 'Send job.completed again' : 'Send job.completed';
+}
+syncButtons();
+sendBtn.addEventListener('click', () => {
   if (!stored) {
     stored = true; runs = 1;
     addLog('ok', '202 accepted · evt_9f31a job.completed · signature valid · stored once · handler ran');
@@ -27,7 +37,7 @@ document.getElementById('sendBtn').addEventListener('click', () => {
     render('Pass — duplicate absorbed, observed count stays 1.');
   }
 });
-document.getElementById('dupBtn').addEventListener('click', () => {
+dupBtn.addEventListener('click', () => {
   if (!stored) { addLog('bad', 'No original yet — send job.completed first, then duplicate it.'); render('Send the first callback first.'); return; }
   addLog('dup', '200 duplicate absorbed · same dedupe key · original kept · handler not run again');
   render('Pass — duplicate absorbed at the gate, observed count stays 1.');
@@ -36,7 +46,7 @@ document.getElementById('tamperBtn').addEventListener('click', () => {
   addLog('bad', '401 signature mismatch · payload changed after signing · nothing stored, handler not run');
   render(stored ? 'Tamper rejected — observed count unchanged at 1.' : 'Tamper rejected — nothing stored.');
 });
-document.getElementById('resetBtn').addEventListener('click', () => {
+resetBtn.addEventListener('click', () => {
   stored = false; runs = 0; seq = 0;
   logEl.innerHTML = '<li class="muted">No events yet — send the first callback.</li>';
   render('Waiting for the first callback.');
@@ -48,11 +58,13 @@ for (const scenario of agentCallbackPack) {
   const r = runSimulation(scenario);
   const card = document.createElement('article');
   card.className = 'glass card';
+  const tag = document.createElement('span');
+  tag.className = 'tag done'; tag.textContent = r.passed ? '✅ pass' : '❌ fail';
   const title = document.createElement('h3'); title.textContent = scenario.name;
   const body = document.createElement('p');
   body.textContent = (r.passed ? '✅ Pass' : '❌ Fail') + ' · ' +
     r.assertions.map(a => `${a.marker}: observed ${a.observed} / expected ${a.expected}`).join('; ');
-  card.append(title, body); grid.append(card);
+  card.append(tag, title, body); grid.append(card);
 }
 async function lab(tamper) {
   const secret = document.getElementById('labSecret').value;
@@ -108,4 +120,18 @@ if (chip) {
     chip.textContent = 'hosted status unavailable';
     chip.classList.add('down');
   });
+}
+
+
+// Active nav section highlight.
+const navLinks = [...document.querySelectorAll('.topbar nav a[href^="#"]')];
+const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+if (sections.length && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+    }
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  sections.forEach(s => io.observe(s));
 }

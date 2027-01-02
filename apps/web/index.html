@@ -12,6 +12,9 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://eventmere.vercel.app">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -40,7 +43,7 @@
       <li><strong>64/64</strong><span>tests passing</span></li>
       <li><strong>M0–M5</strong><span>complete</span></li>
       <li><strong>Hosted</strong><span>live · free tiers</span></li>
-      <li><strong>256KB</strong><span>payload cap</span></li>
+      <li><strong>256 KB</strong><span>payload cap</span></li>
     </ul>
   </div>
   <div class="glass tide-card" aria-label="Duplicate callback absorbed illustration">
@@ -85,10 +88,10 @@
 <section id="features" class="section">
   <div class="section-head"><p class="eyebrow">Honest status</p><h2>Shipped, and what is next</h2></div>
   <div class="bento">
-    <article class="glass card"><span class="tag done">✅ M1 tested</span><h3>Ingest + signature verdicts</h3><p>Raw-event capture over exact bytes. Standard Webhooks, Stripe-style and GitHub-style presets, dual-secret rotation, plain-language explanations, 300s tolerance.</p></article>
-    <article class="glass card"><span class="tag done">✅ M1 tested</span><h3>Store-once dedupe</h3><p>Concurrent duplicates and replays proven: 25 parallel copies store exactly one event. 256KB cap, header-injection rejection, secrets never leak in verdicts.</p></article>
+    <article class="glass card"><span class="tag done">✅ M1 tested</span><h3>Ingest + signature verdicts</h3><p>Raw-event capture over exact bytes. Standard Webhooks, Stripe-style and GitHub-style presets, dual-secret rotation, plain-language explanations, 300 s tolerance.</p></article>
+    <article class="glass card"><span class="tag done">✅ M1 tested</span><h3>Store-once dedupe</h3><p>Concurrent duplicates and replays proven: 25 parallel copies store exactly one event. 256 KB cap, header-injection rejection, secrets never leak in verdicts.</p></article>
     <article class="glass card"><span class="tag done">✅ M2 tested</span><h3>Worker delivery</h3><p>Leased queue (PostgreSQL adapter, real-database CI), backoff with jitter, circuit breaker, dead-letter queue and safe linked replay. SSRF-safe delivery, https-only in production. Hosted worker runs on Render against Supabase PostgreSQL.</p></article>
-    <article class="glass card"><span class="tag done">✅ M3 tested</span><h3>Simulator + scenario-as-code</h3><p>Versioned YAML against your own handler, probe markers polled every 500ms, JUnit XML and CI exit codes. Agent-callback pack included.</p></article>
+    <article class="glass card"><span class="tag done">✅ M3 tested</span><h3>Simulator + scenario-as-code</h3><p>Versioned YAML against your own handler, probe markers polled every 500 ms, JUnit XML and CI exit codes. Agent-callback pack included.</p></article>
     <article class="glass card"><span class="tag done">✅ M4–M5 tested</span><h3>Command centre + MCP</h3><p>Signature lab, passkey enrolment/assertion core, scoped tokens, local stdio MCP tools, OpenTelemetry and code-first OpenAPI. Hosted sandbox at <code>/api/sandbox</code> is stateless sample data; the hosted instance (<code>/api/ingest</code>) stores and delivers for real.</p></article>
     <article class="glass card code-card"><span class="tag">Scenario</span><pre><code>name: duplicate completion is absorbed
 steps:
@@ -133,7 +136,7 @@ assertions:
   <div class="brand"><img src="logo.svg" alt="" width="30" height="30"><span>Eventmere</span></div>
   <p>Receive · verify · dedupe · deliver · retry · replay · <strong>break it on purpose</strong></p>
   <nav aria-label="Footer"><a href="https://github.com/rehan474/eventmere">GitHub</a><a href="https://github.com/rehan474/eventmere/actions/workflows/ci.yml">CI</a><a href="https://github.com/rehan474/eventmere/blob/main/SECURITY.md">Security</a><a href="https://github.com/rehan474/eventmere/blob/main/LICENSE">MIT licence</a></nav>
-  <small>© Mohammad Rehan · Tide Glass design system</small>
+  <small>© Mohammad Rehan · Tide Glass design system · <a href="#top">Back to top ↑</a></small>
 </footer>
 <script type="module" src="app.js"></script>
 </body>
