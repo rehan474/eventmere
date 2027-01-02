@@ -25,7 +25,7 @@ function syncButtons() {
   dupBtn.disabled = !stored;
   document.getElementById('tamperBtn').disabled = !stored;
   resetBtn.disabled = seq === 0;
-  sendBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-send"/></svg> ' + (stored ? 'Send job.completed again' : 'Send job.completed');
+  sendBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-send"/></svg> ' + (stored ? 'Send again' : 'Send job.completed');
 }
 syncButtons();
 sendBtn.addEventListener('click', () => {

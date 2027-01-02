@@ -349,3 +349,14 @@ footer nav{flex-wrap:nowrap;gap:14px;font-size:.94rem}
 .lab-card{border-top-color:var(--teal)}
 .road li.next{border-top-color:var(--act)}
 .card:hover h3{color:#0B4F49}
+
+/* Footer overflow + headline final fixes. */
+footer{width:min(1180px,calc(100% - 40px));box-sizing:border-box;overflow:hidden}
+footer nav{flex-wrap:wrap;justify-content:flex-end}
+footer nav a{white-space:nowrap}
+@media(min-width:721px) and (max-width:1120px){
+  .hero h1{font-size:clamp(2.15rem,4.9vw,3.05rem);max-width:23ch}
+  .sim-controls{flex-wrap:nowrap}
+  .sim-controls .btn{padding:11px 14px;white-space:nowrap}
+}
+@media(max-width:720px){footer{width:calc(100% - 28px)}}
