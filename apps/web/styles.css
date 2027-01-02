@@ -243,3 +243,19 @@ footer small{grid-column:1/-1;border-top:1px solid rgba(237,246,243,.16);padding
   .road li{min-height:0}
   .sim-grid{grid-template-columns:1fr}
 }
+
+/* Updated icon system (Lucide-style inline SVG) + final issue fixes. */
+.icon{width:18px;height:18px;flex:none;vertical-align:-3px}
+.tag .icon{width:14px;height:14px}
+.btn .icon{transition:transform .32s var(--ease)}
+.btn:hover .icon{transform:translate(1px,-1px)}
+.topbar{background:rgba(237,243,241,.97)}
+.topbar nav a:not(.btn){display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:760px){.topbar nav a:not(.btn){display:none}}
+#top{scroll-margin-top:110px}
+.hero .stats span,.hero .stats strong{text-shadow:0 1px 10px rgba(12,31,28,.8)}
+.road li.next{grid-column:span 2}
+@media(max-width:640px){.road li.next{grid-column:auto}}
+.log{min-height:150px}
+footer nav a,footer small a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 4px}
+.code-card{padding-bottom:14px}

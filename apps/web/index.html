@@ -18,6 +18,18 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 2 11 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 3v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28.41.36.78 1.06.78 2.15v3.18c0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></symbol>
+</defs></svg>
+
 <a class="skip" href="#main">Skip to content</a>
 <div class="reading-progress" aria-hidden="true"></div>
 <div class="aurora" aria-hidden="true"></div>
@@ -25,7 +37,7 @@
   <a class="brand" href="#top" aria-label="Eventmere home"><img src="logo.svg" alt="" width="38" height="38"><span>Eventmere</span><span class="pill">v0.3.0</span></a>
   <nav aria-label="Primary">
     <a href="#simulator">Simulator</a><a href="#features">Features</a><a href="#roadmap">Roadmap</a>
-    <a class="btn btn-dark" href="https://github.com/rehan474/eventmere">GitHub <span aria-hidden="true">↗</span></a>
+    <a class="btn btn-dark" href="https://github.com/rehan474/eventmere"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> GitHub <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
   </nav>
 </header>
 <main id="main">
@@ -36,7 +48,7 @@
     <h1>AI jobs finish when they finish.<br><em>Prove your handler survives the callback</em> — before an agent acts twice.</h1>
     <p class="lede">Callbacks arrive twice, out of order, after cancellation, or as a thin ID-only payload. Eventmere receives, verifies, dedupes, delivers, retries and replays — then breaks it on purpose, with observed-count assertions. Never an exactly-once claim.</p>
     <div class="actions">
-      <a class="btn btn-primary" href="#simulator">Run the duplicate demo <span aria-hidden="true">→</span></a>
+      <a class="btn btn-primary" href="#simulator">Run the duplicate demo <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
       <a class="btn btn-glass" href="https://github.com/rehan474/eventmere">View the repo</a>
     </div>
     <ul class="stats" aria-label="Project status">
@@ -67,10 +79,10 @@
   <p>Sample data, zero outbound calls. Send the same signed callback twice and watch store-once dedupe absorb the duplicate — the same rule proven by the test suite.</p></div>
   <div class="glass sim">
     <div class="sim-controls">
-      <button class="btn btn-primary" id="sendBtn" type="button">Send job.completed</button>
-      <button class="btn btn-glass" id="dupBtn" type="button">Send duplicate</button>
-      <button class="btn btn-glass" id="tamperBtn" type="button">Tamper payload</button>
-      <button class="btn btn-ghost" id="resetBtn" type="button">Reset</button>
+      <button class="btn btn-primary" id="sendBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg> Send job.completed</button>
+      <button class="btn btn-glass" id="dupBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg> Send duplicate</button>
+      <button class="btn btn-glass" id="tamperBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> Tamper payload</button>
+      <button class="btn btn-ghost" id="resetBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg> Reset</button>
     </div>
     <div class="sim-grid">
       <div><h3>Event log</h3><ol id="log" class="log" aria-live="polite"><li class="muted">No events yet — send the first callback.</li></ol></div>
@@ -88,11 +100,11 @@
 <section id="features" class="section">
   <div class="section-head"><p class="eyebrow">Honest status</p><h2>Shipped, and what is next</h2></div>
   <div class="bento">
-    <article class="glass card"><span class="tag done">✅ M1 tested</span><h3>Ingest + signature verdicts</h3><p>Raw-event capture over exact bytes. Standard Webhooks, Stripe-style and GitHub-style presets, dual-secret rotation, plain-language explanations, 300 s tolerance.</p></article>
-    <article class="glass card"><span class="tag done">✅ M1 tested</span><h3>Store-once dedupe</h3><p>Concurrent duplicates and replays proven: 25 parallel copies store exactly one event. 256 KB cap, header-injection rejection, secrets never leak in verdicts.</p></article>
-    <article class="glass card"><span class="tag done">✅ M2 tested</span><h3>Worker delivery</h3><p>Leased queue (PostgreSQL adapter, real-database CI), backoff with jitter, circuit breaker, dead-letter queue and safe linked replay. SSRF-safe delivery, https-only in production. Hosted worker runs on Render against Supabase PostgreSQL.</p></article>
-    <article class="glass card"><span class="tag done">✅ M3 tested</span><h3>Simulator + scenario-as-code</h3><p>Versioned YAML against your own handler, probe markers polled every 500 ms, JUnit XML and CI exit codes. Agent-callback pack included.</p></article>
-    <article class="glass card"><span class="tag done">✅ M4–M5 tested</span><h3>Command centre + MCP</h3><p>Signature lab, passkey enrolment/assertion core, scoped tokens, local stdio MCP tools, OpenTelemetry and code-first OpenAPI. Hosted sandbox at <code>/api/sandbox</code> is stateless sample data; the hosted instance (<code>/api/ingest</code>) stores and delivers for real.</p></article>
+    <article class="glass card"><span class="tag done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> M1 tested</span><h3>Ingest + signature verdicts</h3><p>Raw-event capture over exact bytes. Standard Webhooks, Stripe-style and GitHub-style presets, dual-secret rotation, plain-language explanations, 300 s tolerance.</p></article>
+    <article class="glass card"><span class="tag done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> M1 tested</span><h3>Store-once dedupe</h3><p>Concurrent duplicates and replays proven: 25 parallel copies store exactly one event. 256 KB cap, header-injection rejection, secrets never leak in verdicts.</p></article>
+    <article class="glass card"><span class="tag done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> M2 tested</span><h3>Worker delivery</h3><p>Leased queue (PostgreSQL adapter, real-database CI), backoff with jitter, circuit breaker, dead-letter queue and safe linked replay. SSRF-safe delivery, https-only in production. Hosted worker runs on Render against Supabase PostgreSQL.</p></article>
+    <article class="glass card"><span class="tag done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> M3 tested</span><h3>Simulator + scenario-as-code</h3><p>Versioned YAML against your own handler, probe markers polled every 500 ms, JUnit XML and CI exit codes. Agent-callback pack included.</p></article>
+    <article class="glass card"><span class="tag done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> M4–M5 tested</span><h3>Command centre + MCP</h3><p>Signature lab, passkey enrolment/assertion core, scoped tokens, local stdio MCP tools, OpenTelemetry and code-first OpenAPI. Hosted sandbox at <code>/api/sandbox</code> is stateless sample data; the hosted instance (<code>/api/ingest</code>) stores and delivers for real.</p></article>
     <article class="glass card code-card"><span class="tag">Scenario</span><pre><code>name: duplicate completion is absorbed
 steps:
   - type: deliver
@@ -113,8 +125,8 @@ assertions:
     <h3>Signature lab</h3>
     <p><label>Secret <input id="labSecret" value="whsec_ZGVtb19zZWNyZXQ=" autocomplete="off"></label>
     <label>Payload <input id="labPayload" value='{"type":"job.completed","id":"evt_1"}' autocomplete="off"></label></p>
-    <p><button class="btn btn-primary" id="labSign" type="button">Sign &amp; verify</button>
-    <button class="btn btn-glass" id="labTamper" type="button">Tamper &amp; verify</button></p>
+    <p><button class="btn btn-primary" id="labSign" type="button"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> Sign &amp; verify</button>
+    <button class="btn btn-glass" id="labTamper" type="button"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> Tamper &amp; verify</button></p>
     <p id="labVerdict" role="status">Waiting.</p>
   </div>
 </section>
@@ -137,7 +149,7 @@ assertions:
   <div class="brand"><img src="logo.svg" alt="" width="30" height="30"><span>Eventmere</span></div>
   <p>Receive · verify · dedupe · deliver · retry · replay · <strong>break it on purpose</strong></p>
   <nav aria-label="Footer"><a href="https://github.com/rehan474/eventmere">GitHub</a><a href="https://github.com/rehan474/eventmere/actions/workflows/ci.yml">CI</a><a href="https://github.com/rehan474/eventmere/blob/main/SECURITY.md">Security</a><a href="https://github.com/rehan474/eventmere/blob/main/LICENSE">MIT licence</a></nav>
-  <small>© Mohammad Rehan · Tide Glass design system · <a href="#top">Back to top ↑</a></small>
+  <small>© Mohammad Rehan · Tide Glass design system · <a href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></a></small>
 </footer>
 <script type="module" src="app.js"></script>
 </body>

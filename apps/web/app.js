@@ -23,6 +23,7 @@ const dupBtn = document.getElementById('dupBtn');
 const resetBtn = document.getElementById('resetBtn');
 function syncButtons() {
   dupBtn.disabled = !stored;
+  document.getElementById('tamperBtn').disabled = !stored;
   resetBtn.disabled = seq === 0;
   sendBtn.textContent = stored ? 'Send job.completed again' : 'Send job.completed';
 }
@@ -59,11 +60,11 @@ for (const scenario of agentCallbackPack) {
   const card = document.createElement('article');
   card.className = 'glass card';
   const tag = document.createElement('span');
-  tag.className = 'tag done'; tag.textContent = r.passed ? '✅ pass' : '❌ fail';
+  tag.className = 'tag done'; tag.innerHTML = (r.passed ? '<svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> pass' : 'fail');
   const title = document.createElement('h3'); title.textContent = scenario.name;
   const body = document.createElement('p');
-  body.textContent = (r.passed ? '✅ Pass' : '❌ Fail') + ' · ' +
-    r.assertions.map(a => `${a.marker}: observed ${a.observed} / expected ${a.expected}`).join('\n');
+  body.textContent = '' +
+    r.assertions.map(a => `${a.marker}: observed ${a.observed} · expected ${a.expected}`).join('\n');
   card.append(tag, title, body); grid.append(card);
 }
 async function lab(tamper) {
@@ -79,7 +80,7 @@ async function lab(tamper) {
     headers: { 'webhook-id': id, 'webhook-timestamp': String(ts), 'webhook-signature': header },
     rawBody: tamper ? payload.replace('completed', 'failed') : payload });
   document.getElementById('labVerdict').textContent =
-    (verdict.ok ? '✅ ' : '❌ ') + verdict.code + ' — ' + verdict.explanation;
+    (verdict.ok ? '✓ ' : '✕ ') + verdict.code + ' — ' + verdict.explanation;
 }
 document.getElementById('labSign').addEventListener('click', () => lab(false));
 document.getElementById('labTamper').addEventListener('click', () => lab(true));
