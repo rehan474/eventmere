@@ -17,7 +17,7 @@
   Receive · verify · dedupe · deliver · retry · replay · <strong>break it on purpose</strong>
 </p>
 
-> **v0.3.0 — M0–M5 plus production stores and hosted sandbox.** Ingest, delivery worker, simulator, scenario runner, signature lab, MCP tools, OpenAPI, Tide Glass UI, a PostgreSQL store adapter (atomic dedupe, `SKIP LOCKED` leased claim, circuit state — proven against a **real PostgreSQL service in CI**, not only a fake) and passkey enrolment/assertion verification are implemented with **64 tests + real-database integration; core has zero runtime dependencies** — inject any pg-compatible client (the hosted functions use `pg`). Live demo: [eventmere.vercel.app](https://eventmere.vercel.app) with a stateless hosted sandbox at `/api/sandbox` (sample data, stores nothing, calls no user URLs — a demo, not the full product; the self-hosted product runs web + worker + PostgreSQL). No custom domain; Vercel only.
+> **v0.3.0 — M0–M5, production stores, hosted sandbox and a live hosted instance.** Ingest, delivery worker, simulator, scenario runner, signature lab, MCP tools, OpenAPI, Tide Glass UI, a PostgreSQL store adapter (atomic dedupe, `SKIP LOCKED` leased claim, circuit state — proven against a **real PostgreSQL service in CI**, not only a fake) and passkey enrolment/assertion verification are implemented with **64 tests + real-database integration; core has zero runtime dependencies** — inject any pg-compatible client (the hosted functions use `pg`). Live: [eventmere.vercel.app](https://eventmere.vercel.app) — stateless hosted sandbox at `/api/sandbox` (sample data, stores nothing) plus a hosted instance (`/api/health`, `/api/ingest`, `/api/worker-tick`) backed by Supabase PostgreSQL with a Render delivery worker, all on free tiers. Hosted limits, honestly: one env-configured source/destination, free-tier spin-down/pausing, no multi-tenancy or billing yet; the self-hosted product runs web + worker + PostgreSQL. No custom domain; Vercel only.
 
 ---
 
@@ -65,7 +65,8 @@ Eventmere is built to prove handler behaviour before that happens:
 | MCP tools | Local stdio, scoped read/simulate token: `inspect_recent_events`, `explain_signature_failure`, `list_dlq`, `run_sandbox_scenario` | ✅ M5, tested |
 | Auth | Scoped hashed tokens, session cookie + CSRF, login throttling, single-use recovery codes, passkey enrolment + assertion (ES256, single-use challenge, counter clone check) | ✅ tested |
 | PostgreSQL adapter | Atomic `ON CONFLICT` dedupe, `FOR UPDATE SKIP LOCKED` leased claim with expiry, circuit breaker state, DLQ/replay, retention delete | ✅ tested against real PostgreSQL in CI |
-| Hosted sandbox | Stateless `/api/sandbox` on Vercel runs the callback pack, sample data, no storage/outbound | ✅ live demo |
+| Hosted sandbox | Stateless `/api/sandbox` on Vercel runs the callback pack, sample data, no storage/outbound | ✅ live |
+| Hosted instance | `/api/ingest` + `/api/worker-tick` on Vercel, Supabase PostgreSQL, Render worker; env-configured single source/destination, free tiers | ✅ live, health 11/11 |
 | Observability | OpenTelemetry traceparent + OTLP payload, queue metrics from real delivery rows | ✅ M5, tested |
 | API | OpenAPI 3.1 spec + handler, replay auth and idempotency | ✅ M5, tested |
 
@@ -193,7 +194,7 @@ Existing tools cover parts of this space well. Eventmere's wedge is handler-proo
 | **M4** | Modern Tide Glass UI, command centre | ✅ Complete |
 | **M5** | MCP, auth core, OTel, OpenAPI, v0.1.0 release | ✅ Complete |
 
-Done since v0.1.0: PostgreSQL store adapter (real-database CI), passkey enrolment, stateless hosted sandbox. Hosted instance wiring is in the repo (Vercel functions + Supabase PostgreSQL, free tier, env-configured, off until secrets are set); no custom domain. Security gates are not compressible.
+Done since v0.1.0: PostgreSQL store adapter (real-database CI), passkey enrolment, stateless hosted sandbox. Hosted instance is live (Vercel functions + Supabase PostgreSQL + Render worker, free tiers, env-configured single source/destination); a keep-alive schedule pings health endpoints within free allowances. No custom domain. Security gates are not compressible.
 
 **Out of scope for now:** full SDK, RBAC/multi-tenancy, alerts, transformations, fan-out, billing, hosted sandbox worker that calls user URLs, remote HTTP MCP, MCP write/replay tools.
 
