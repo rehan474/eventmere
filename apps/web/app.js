@@ -93,3 +93,19 @@ if (finePointer && !reducedMotion) {
     });
   }
 }
+
+// Live hosted status chip: real health, honest failure state.
+const chip = document.getElementById('liveChip');
+if (chip) {
+  fetch('/api/health').then(r => r.json()).then(h => {
+    if (h.hosted && h.database === 'connected') {
+      chip.textContent = `hosted live · database ${h.tables}`;
+    } else {
+      chip.textContent = 'hosted demo · database not configured';
+      chip.classList.add('down');
+    }
+  }).catch(() => {
+    chip.textContent = 'hosted status unavailable';
+    chip.classList.add('down');
+  });
+}

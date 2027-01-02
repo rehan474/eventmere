@@ -29,7 +29,7 @@
 <section class="hero" id="top">
   <div class="hero-media" role="img" aria-label="Glass tide carrying event packets through a verification gate, duplicates dissolving into mist"></div>
   <div class="hero-copy">
-    <p class="eyebrow"><span class="dot"></span> Agent-event reliability studio</p>
+    <p class="eyebrow"><span class="dot"></span> Agent-event reliability studio <span class="live-chip" id="liveChip" role="status">checking hosted…</span></p>
     <h1>AI jobs finish when they finish.<br><em>Prove your handler survives the callback</em> — before an agent acts twice.</h1>
     <p class="lede">Callbacks arrive twice, out of order, after cancellation, or as a thin ID-only payload. Eventmere receives, verifies, dedupes, delivers, retries and replays — then breaks it on purpose, with observed-count assertions. Never an exactly-once claim.</p>
     <div class="actions">
@@ -39,7 +39,7 @@
     <ul class="stats" aria-label="Project status">
       <li><strong>64/64</strong><span>tests passing</span></li>
       <li><strong>M0–M5</strong><span>complete</span></li>
-      <li><strong>MIT</strong><span>self-hosted</span></li>
+      <li><strong>Hosted</strong><span>live · free tiers</span></li>
       <li><strong>256KB</strong><span>payload cap</span></li>
     </ul>
   </div>
@@ -87,7 +87,7 @@
   <div class="bento">
     <article class="glass card"><span class="tag done">✅ M1 tested</span><h3>Ingest + signature verdicts</h3><p>Raw-event capture over exact bytes. Standard Webhooks, Stripe-style and GitHub-style presets, dual-secret rotation, plain-language explanations, 300s tolerance.</p></article>
     <article class="glass card"><span class="tag done">✅ M1 tested</span><h3>Store-once dedupe</h3><p>Concurrent duplicates and replays proven: 25 parallel copies store exactly one event. 256KB cap, header-injection rejection, secrets never leak in verdicts.</p></article>
-    <article class="glass card"><span class="tag done">✅ M2 tested</span><h3>Worker delivery</h3><p>Leased queue (PostgreSQL adapter, real-database CI), backoff with jitter, circuit breaker, dead-letter queue and safe linked replay. SSRF-safe delivery, https-only in production. The demo itself runs in-memory/sample data.</p></article>
+    <article class="glass card"><span class="tag done">✅ M2 tested</span><h3>Worker delivery</h3><p>Leased queue (PostgreSQL adapter, real-database CI), backoff with jitter, circuit breaker, dead-letter queue and safe linked replay. SSRF-safe delivery, https-only in production. Hosted worker runs on Render against Supabase PostgreSQL.</p></article>
     <article class="glass card"><span class="tag done">✅ M3 tested</span><h3>Simulator + scenario-as-code</h3><p>Versioned YAML against your own handler, probe markers polled every 500ms, JUnit XML and CI exit codes. Agent-callback pack included.</p></article>
     <article class="glass card"><span class="tag done">✅ M4–M5 tested</span><h3>Command centre + MCP</h3><p>Signature lab, passkey enrolment/assertion core, scoped tokens, local stdio MCP tools, OpenTelemetry and code-first OpenAPI. Hosted sandbox at <code>/api/sandbox</code> is stateless sample data; the hosted instance (<code>/api/ingest</code>) stores and delivers for real.</p></article>
     <article class="glass card code-card"><span class="tag">Scenario</span><pre><code>name: duplicate completion is absorbed
@@ -106,7 +106,7 @@ assertions:
   <div class="section-head"><p class="eyebrow">Shared core, in your browser</p><h2>Agent-callback pack + signature lab</h2></div>
   <p>These run the exact core modules the test suite proves — zero outbound calls, secret never leaves the page.</p>
   <div class="bento" id="packGrid"></div>
-  <div class="glass card">
+  <div class="glass card lab-card">
     <h3>Signature lab</h3>
     <p><label>Secret <input id="labSecret" value="whsec_ZGVtb19zZWNyZXQ=" autocomplete="off"></label>
     <label>Payload <input id="labPayload" value='{"type":"job.completed","id":"evt_1"}' autocomplete="off"></label></p>
@@ -117,7 +117,7 @@ assertions:
 </section>
 
 <section id="roadmap" class="section">
-  <div class="section-head"><p class="eyebrow">16–24 focused days</p><h2>Roadmap</h2></div>
+  <div class="section-head"><p class="eyebrow">Shipped</p><h2>Roadmap</h2></div>
   <ol class="road">
     <li class="done"><strong>M0</strong><span>Scaffold + core rules</span><em>done</em></li>
     <li class="done"><strong>M1</strong><span>Ingest, verdicts, dedupe</span><em>done</em></li>
