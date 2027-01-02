@@ -202,3 +202,44 @@ footer{padding-bottom:30px}
 footer p{color:rgba(237,246,243,.88)}
 @media(max-width:860px){.stats{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:560px){.stats{grid-template-columns:1fr 1fr}}
+
+/* Proper structure: one grid system, consistent rhythm, balanced spans. */
+main{width:min(1180px,calc(100% - 40px))}
+.section{padding:72px 0 8px}
+.section-head{margin-bottom:28px;max-width:720px}
+.section-head p{margin:0;font-size:1.02rem}
+.hero{grid-template-columns:1.02fr .98fr;gap:44px;align-items:center}
+.hero-copy{display:grid;align-content:center}
+.bento{grid-template-columns:repeat(6,1fr);gap:18px;align-items:stretch}
+.bento .card{height:100%}
+.bento .card:nth-child(1),.bento .card:nth-child(2){grid-column:span 3}
+.bento .card:nth-child(3),.bento .card:nth-child(4),.bento .card:nth-child(5){grid-column:span 2}
+.bento .card:nth-child(6){grid-column:span 6}
+.code-card pre{max-width:560px;margin:14px auto 4px;font-size:.88rem}
+#packGrid{grid-template-columns:repeat(3,1fr)}
+#packGrid .card{grid-column:auto!important}
+.road{grid-template-columns:repeat(4,1fr);gap:16px}
+.road li{min-height:118px;align-content:start}
+.sim-grid{grid-template-columns:1.2fr .8fr;gap:28px}
+footer{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:32px}
+footer p{grid-column:1}
+footer nav{grid-column:2;grid-row:1/span 2;justify-content:flex-end}
+footer small{grid-column:1/-1;border-top:1px solid rgba(237,246,243,.16);padding-top:16px;margin-top:8px}
+@media(max-width:960px){
+  .hero{grid-template-columns:1fr;gap:30px}
+  .bento .card:nth-child(n){grid-column:span 3}
+  .bento .card:nth-child(6){grid-column:span 6}
+  #packGrid{grid-template-columns:1fr 1fr}
+  .road{grid-template-columns:1fr 1fr}
+  footer{grid-template-columns:1fr}
+  footer nav{grid-column:1;grid-row:auto;justify-content:flex-start}
+}
+@media(max-width:640px){
+  main{width:calc(100% - 28px)}
+  .section{padding:52px 0 4px}
+  .bento .card:nth-child(n),#packGrid .card{grid-column:span 6}
+  #packGrid{grid-template-columns:1fr}
+  .road{grid-template-columns:1fr}
+  .road li{min-height:0}
+  .sim-grid{grid-template-columns:1fr}
+}
