@@ -10,7 +10,7 @@
   SSRF-safe core. Off by default: without `DATABASE_URL` and the
   `EVENTMERE_*` secrets, health reports not-configured and nothing is
   stored. Source secret is never written to the database (hash only).
-  63 tests.
+  64 tests.
 
 - `eventmere pack [--junit out.xml]`: runs all six agent-callback
   scenarios in one command with observed-count verdicts and a CI exit

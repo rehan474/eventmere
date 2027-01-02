@@ -1,0 +1,20 @@
+# Free-tier hosted worker on Render. A free web service (not a paid
+# background worker): it serves /healthz on $PORT and runs the delivery
+# loop against Supabase PostgreSQL. Free services spin down when idle,
+# so delivery resumes on the next wake; the Vercel /api/worker-tick
+# endpoint covers retries while it sleeps.
+services:
+  - type: web
+    name: eventmere-worker
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node apps/worker/src/index.mjs
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: DATABASE_URL
+        sync: false
+      - key: EVENTMERE_SIGNING_SECRET
+        sync: false

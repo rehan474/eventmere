@@ -159,3 +159,24 @@ test("hosted worker tick: auth required, then delivers the queued event", async 
   assert.equal(db.state.deliveryRow.status, "succeeded");
   assert.equal(db.state.attempts.length, 1);
 });
+
+test("worker: in-memory without DATABASE_URL, health endpoint serves", async () => {
+  const { createHealthServer, createWorkerStore } =
+    await import("../../../apps/worker/src/index.mjs");
+  const { kind } = await createWorkerStore("");
+  assert.equal(kind, "in-memory");
+  const server = createHealthServer(kind);
+  await new Promise((r) => server.listen(0, "127.0.0.1", r));
+  try {
+    const { port } = server.address();
+    const res = await fetch(`http://127.0.0.1:${port}/healthz`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.ok, true);
+    assert.equal(body.worker, "in-memory");
+    const missing = await fetch(`http://127.0.0.1:${port}/nope`);
+    assert.equal(missing.status, 404);
+  } finally {
+    server.close();
+  }
+});
