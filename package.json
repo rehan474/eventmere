@@ -11,7 +11,7 @@
   ],
   "scripts": {
     "test": "node --test packages/core/test/*.test.mjs",
-    "typecheck": "node --check packages/core/src/index.mjs && node --check packages/core/src/cli.mjs && node --check apps/worker/src/index.mjs && node --check apps/web/app.js && node --check apps/web/api/sandbox.mjs && node --check packages/db/src/postgres.mjs",
+    "typecheck": "node --check packages/core/src/index.mjs && node --check packages/core/src/cli.mjs && node --check apps/worker/src/index.mjs && node --check apps/web/app.js && node --check apps/web/api/sandbox.mjs && node --check packages/db/src/postgres.mjs && node --check apps/web/api/_hosted.mjs && node --check apps/web/api/health.mjs && node --check apps/web/api/ingest.mjs && node --check apps/web/api/worker-tick.mjs",
     "lint": "node scripts/sync-web-core.mjs && git diff --exit-code -- apps/web/core 2>/dev/null || echo \"web core synced (no git checkout to diff)\"",
     "simulate": "node packages/core/src/cli.mjs simulate examples/scenarios/duplicate-completion.yaml",
     "test:integration": "node --test packages/db/test/*.integration.test.mjs"

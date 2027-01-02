@@ -219,13 +219,14 @@ export async function attemptDelivery(delivery, { fetchImpl, resolve, secret, no
 }
 
 export async function runWorkerOnce(store, deps = {}) {
-  const claimed = store.claim(deps.now ?? Date.now());
+  // Store methods may be sync (in-memory) or async (PostgreSQL); await both.
+  const claimed = await store.claim(deps.now ?? Date.now());
   if (!claimed) return { worked: false };
-  const delivering = store.beginDelivering(claimed.id);
+  const delivering = await store.beginDelivering(claimed.id);
   const result = await attemptDelivery(delivering, deps);
-  store.recordAttempt(claimed.id, { attempt: delivering.attempt, at: deps.now ?? Date.now(),
+  await store.recordAttempt(claimed.id, { attempt: delivering.attempt, at: deps.now ?? Date.now(),
     httpStatus: result.httpStatus, outcome: result.status, error: result.error });
-  const finished = store.finish(claimed.id, result.status,
+  const finished = await store.finish(claimed.id, result.status,
     { now: deps.now ?? Date.now(), nextAttemptAt: result.nextAttemptAt ?? null, error: result.error });
   return { worked: true, delivery: finished, result };
 }

@@ -375,6 +375,8 @@ export async function ingestEvent({
     preset,
     dedupeKey,
     rawBody: rawBytes,
+    payload: rawBytes,
+    verdict: verdictResult,
     payloadBytes: rawBytes.length,
     receivedAt,
   };

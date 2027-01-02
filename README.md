@@ -17,7 +17,7 @@
   Receive · verify · dedupe · deliver · retry · replay · <strong>break it on purpose</strong>
 </p>
 
-> **v0.3.0 — M0–M5 plus production stores and hosted sandbox.** Ingest, delivery worker, simulator, scenario runner, signature lab, MCP tools, OpenAPI, Tide Glass UI, a PostgreSQL store adapter (atomic dedupe, `SKIP LOCKED` leased claim, circuit state — proven against a **real PostgreSQL service in CI**, not only a fake) and passkey enrolment/assertion verification are implemented with **59 tests + real-database integration and zero runtime dependencies** — inject any pg-compatible client. Live demo: [eventmere.vercel.app](https://eventmere.vercel.app) with a stateless hosted sandbox at `/api/sandbox` (sample data, stores nothing, calls no user URLs — a demo, not the full product; the self-hosted product runs web + worker + PostgreSQL). No custom domain; Vercel only.
+> **v0.3.0 — M0–M5 plus production stores and hosted sandbox.** Ingest, delivery worker, simulator, scenario runner, signature lab, MCP tools, OpenAPI, Tide Glass UI, a PostgreSQL store adapter (atomic dedupe, `SKIP LOCKED` leased claim, circuit state — proven against a **real PostgreSQL service in CI**, not only a fake) and passkey enrolment/assertion verification are implemented with **63 tests + real-database integration; core has zero runtime dependencies** — inject any pg-compatible client (the hosted functions use `pg`). Live demo: [eventmere.vercel.app](https://eventmere.vercel.app) with a stateless hosted sandbox at `/api/sandbox` (sample data, stores nothing, calls no user URLs — a demo, not the full product; the self-hosted product runs web + worker + PostgreSQL). No custom domain; Vercel only.
 
 ---
 
@@ -130,7 +130,7 @@ Requirements: Node.js 24+. The core package has no runtime dependencies. Postgre
 ```bash
 git clone https://github.com/rehan474/eventmere.git
 cd eventmere
-npm test        # 59 tests, no runtime dependencies
+npm test        # 63 tests
 npm run test:integration  # real PostgreSQL (needs DATABASE_URL; runs in CI)
 npm run simulate  # run the duplicate-completion scenario in the simulator
 node packages/core/src/cli.mjs pack --junit pack.xml  # all six callback scenarios, CI exit code
@@ -193,7 +193,7 @@ Existing tools cover parts of this space well. Eventmere's wedge is handler-proo
 | **M4** | Modern Tide Glass UI, command centre | ✅ Complete |
 | **M5** | MCP, auth core, OTel, OpenAPI, v0.1.0 release | ✅ Complete |
 
-Done since v0.1.0: PostgreSQL store adapter (real-database CI), passkey enrolment, stateless hosted sandbox. Next: durable hosted deployment of the full stack if ever wanted — currently Vercel demo only, no custom domain. Security gates are not compressible.
+Done since v0.1.0: PostgreSQL store adapter (real-database CI), passkey enrolment, stateless hosted sandbox. Hosted instance wiring is in the repo (Vercel functions + Supabase PostgreSQL, free tier, env-configured, off until secrets are set); no custom domain. Security gates are not compressible.
 
 **Out of scope for now:** full SDK, RBAC/multi-tenancy, alerts, transformations, fan-out, billing, hosted sandbox worker that calls user URLs, remote HTTP MCP, MCP write/replay tools.
 

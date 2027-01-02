@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- Hosted instance wiring (free tier): Vercel functions `/api/health`,
+  `/api/ingest` and `/api/worker-tick` backed by PostgreSQL (Supabase).
+  Ingest verifies signatures over raw bytes, stores once (duplicates
+  absorbed) and queues one delivery; the worker tick runs a bounded,
+  authenticated delivery pass over the leased queue with the shared
+  SSRF-safe core. Off by default: without `DATABASE_URL` and the
+  `EVENTMERE_*` secrets, health reports not-configured and nothing is
+  stored. Source secret is never written to the database (hash only).
+  63 tests.
+
 - `eventmere pack [--junit out.xml]`: runs all six agent-callback
   scenarios in one command with observed-count verdicts and a CI exit
   code (`runPack` in core). Failure paths are results, not crashes:
