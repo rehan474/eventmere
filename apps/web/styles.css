@@ -360,3 +360,13 @@ footer nav a{white-space:nowrap}
   .sim-controls .btn{padding:11px 14px;white-space:nowrap}
 }
 @media(max-width:720px){footer{width:calc(100% - 28px)}}
+
+/* Final palette/hover/footer fixes. */
+footer{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+footer p{white-space:normal}
+footer nav{flex-wrap:nowrap;gap:10px}
+.stats li{border-radius:12px;padding:10px 8px 8px;transition:transform .3s var(--ease),background .3s var(--ease)}
+.stats li:hover{background:rgba(45,212,191,.16);transform:translateY(-3px)}
+.bento{align-items:start}
+.bento .card{height:auto}
+@media(max-width:720px){footer{grid-template-columns:1fr}footer nav{flex-wrap:wrap;justify-content:flex-start}}
