@@ -25,7 +25,7 @@ function syncButtons() {
   dupBtn.disabled = !stored;
   document.getElementById('tamperBtn').disabled = !stored;
   resetBtn.disabled = seq === 0;
-  sendBtn.textContent = stored ? 'Send job.completed again' : 'Send job.completed';
+  sendBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-send"/></svg> ' + (stored ? 'Send job.completed again' : 'Send job.completed');
 }
 syncButtons();
 sendBtn.addEventListener('click', () => {
@@ -136,3 +136,9 @@ if (sections.length && 'IntersectionObserver' in window) {
   }, { rootMargin: '-40% 0px -55% 0px' });
   sections.forEach(s => io.observe(s));
 }
+
+
+// Clear nav highlight while the hero is in view.
+addEventListener('scroll', () => {
+  if (scrollY < innerHeight * .45) navLinks.forEach(a => a.classList.remove('active'));
+}, { passive: true });
