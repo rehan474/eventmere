@@ -71,3 +71,25 @@ async function lab(tamper) {
 }
 document.getElementById('labSign').addEventListener('click', () => lab(false));
 document.getElementById('labTamper').addEventListener('click', () => lab(true));
+
+// Card depth from the TagBack design guide: pointer-tracked tilt with a
+// tracking highlight, fine pointers only, off with reduced motion.
+const finePointer = matchMedia('(pointer:fine)').matches;
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (finePointer && !reducedMotion) {
+  for (const card of document.querySelectorAll('.card, .tide-card')) {
+    card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width;
+      const y = (e.clientY - r.top) / r.height;
+      card.style.setProperty('--ry', ((x - .5) * 8).toFixed(2) + 'deg');
+      card.style.setProperty('--rx', ((.5 - y) * 7).toFixed(2) + 'deg');
+      card.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+      card.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+    });
+    card.addEventListener('pointerleave', () => {
+      card.style.setProperty('--rx', '0deg');
+      card.style.setProperty('--ry', '0deg');
+    });
+  }
+}
